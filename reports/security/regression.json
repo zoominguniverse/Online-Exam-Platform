@@ -1,0 +1,29 @@
+{
+  "command": [
+    "node",
+    "scripts/test.mjs",
+    "--java-test=IdentityIntegrationTest#validatesRegistrationAndKeepsCredentialsOutOfResponsesAndLogs+managesAccountsAndRevokesAllSessionsWhenDisabled+expiresIdleSessionsAndRevokesAllWebSessionsOnPasswordChange+authorizesSnapshotImagesOnlyForTheOwnerAndHidesExplanationsUntilFrozen+confirmsSelfGradesWithAtomicMistakesAndRejectsIllegalScores+acceptsOnlyWebSessionsAndRevokesHistoricalCredentialsWithoutReopeningLegacyRoutes,RuntimeAccessIntegrationTest"
+  ],
+  "exitCode": 0,
+  "counts": [
+    [
+      6,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      7,
+      0,
+      0,
+      0
+    ]
+  ],
+  "passed": true
+}

@@ -1,0 +1,11 @@
+title = "Online Exam release secret scan"
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Exact historical deployment documentation placeholder, never a usable credential"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)deploy/\.env\.prod\.example$''']
+regexTarget = "line"
+regexes = ['''(?m)^EXAM_BOOTSTRAP_ADMIN_PASSWORD=replace-with-12-to-72-utf8-bytes\r?$''']

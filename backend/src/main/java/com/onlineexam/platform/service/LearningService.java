@@ -84,7 +84,8 @@ public class LearningService {
         if(!"COMPLETED".equals(attempt.status())) {
             if(attempt.version()!=expected) throw ApiException.conflict("答卷版本已变化，请重新加载。");
             for(var score:scores.entrySet()) learning.score(id,score.getKey(),score.getValue());
-            int total=Math.addExact(attempt.automaticScoreMinor(),scores.values().stream().mapToInt(Integer::intValue).sum());
+            long total=attempt.automaticScoreMinor();
+            for (int score : scores.values()) total=Math.addExact(total,score);
             learning.complete(id,owner,total,now);
             attempts.recordMistakes(id,now);
         } else {

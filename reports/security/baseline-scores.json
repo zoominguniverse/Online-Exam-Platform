@@ -1,0 +1,19 @@
+{
+  "startedAt": "2026-12-04T18:24:35.053Z",
+  "image": "online-exam-java:dev",
+  "previous": "",
+  "node": "v22.22.2",
+  "cases": [
+    {
+      "name": "scores",
+      "startedAt": "2026-12-04T18:24:35.139Z",
+      "passed": false,
+      "error": "POST /me/attempts/df6e83b0-be7c-4c33-965d-f15892a483fd/submit: HTTP 401 UNAUTHENTICATED",
+      "integerOverflowObserved": true
+    }
+  ],
+  "commit": "sha256:d3b767eade7f49131e174a7446289946d9dd8d409cf6c39c17017feba8918244",
+  "sourceSha256": "6d3d031e1dfb9e65422b1fef836b86da23efc14d65bc363792276f89ae15bfc1",
+  "finishedAt": "2026-12-04T18:24:45.413Z",
+  "passed": false
+}

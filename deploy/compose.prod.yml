@@ -4,6 +4,8 @@ x-api-environment: &api-environment
   DATABASE_PASSWORD: ${EXAM_APP_PASSWORD:?Set EXAM_APP_PASSWORD}
   PRIVATE_STORAGE_ROOT: /var/lib/exam-platform/attachments
   JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=70
+  SERVER_FORWARD_HEADERS_STRATEGY: NATIVE
+  EXAM_TRUSTED_PROXY_REGEX: '172\.30\.83\.10'
 
 services:
   db:
@@ -35,6 +37,8 @@ services:
       BOOTSTRAP_ADMIN_USERNAME: ${EXAM_BOOTSTRAP_ADMIN_USERNAME:-admin}
       BOOTSTRAP_ADMIN_PASSWORD: ${EXAM_BOOTSTRAP_ADMIN_PASSWORD:?Set EXAM_BOOTSTRAP_ADMIN_PASSWORD}
       EXAM_SEED_DEV_GRADE: ${EXAM_SEED_DEV_GRADE:-false}
+      EXAM_INITIAL_GRADES_JSON: ${EXAM_INITIAL_GRADES_JSON:-}
+      EXAM_REQUIRE_GRADES: "true"
     depends_on:
       db: { condition: service_healthy }
   api-blue:
@@ -67,6 +71,14 @@ services:
     volumes: [routing:/var/lib/exam-routing]
     ports: ['127.0.0.1:${EXAM_WEB_PORT:-8080}:80']
     depends_on: [api-blue]
+    networks:
+      default:
+        ipv4_address: 172.30.83.10
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.83.0/24
 volumes:
   database:
   attachments:

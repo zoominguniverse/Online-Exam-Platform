@@ -1,0 +1,30 @@
+{
+  "startedAt": "2026-12-04T18:23:03.340Z",
+  "image": "online-exam-java:dev",
+  "previous": "",
+  "node": "v22.22.2",
+  "cases": [
+    {
+      "name": "grades",
+      "startedAt": "2026-12-04T18:23:03.414Z",
+      "passed": false,
+      "error": "fresh production must expose configured grade\n+ actual - expected\n\n+ []\n- [\n-   '62f9b743-a13e-4267-8810-3f41c8120110'\n- ]\n"
+    },
+    {
+      "name": "proxy",
+      "startedAt": "2026-12-04T18:23:09.724Z",
+      "passed": false,
+      "error": "independent client must not share edge IP limit\n+ actual - expected\n\n  [\n+   429\n-   200\n  ]\n"
+    },
+    {
+      "name": "scores",
+      "startedAt": "2026-12-04T18:23:19.007Z",
+      "passed": false,
+      "error": "POST /me/attempts/44306f4c-8e26-496d-a23b-026252e292cf/submit: HTTP 401 UNAUTHENTICATED"
+    }
+  ],
+  "commit": "sha256:d3b767eade7f49131e174a7446289946d9dd8d409cf6c39c17017feba8918244",
+  "sourceSha256": "a5306bacad82126a0e6e5faa7ace799262e9e9a5d61e4fa83685c801e99d5f5d",
+  "finishedAt": "2026-12-04T18:23:28.208Z",
+  "passed": false
+}

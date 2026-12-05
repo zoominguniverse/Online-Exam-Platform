@@ -17,7 +17,7 @@ public class AttemptRepository {
                            OffsetDateTime opensAt, OffsetDateTime closesAt) {}
     public record Attempt(UUID id, UUID paperId, UUID versionId, String status,
                           OffsetDateTime startedAt, OffsetDateTime deadlineAt, int version,
-                          OffsetDateTime frozenAt, String freezeReason, Integer automaticScoreMinor, Integer finalScoreMinor) {}
+                          OffsetDateTime frozenAt, String freezeReason, Long automaticScoreMinor, Long finalScoreMinor) {}
     public record StartKey(UUID paperId, UUID attemptId, OffsetDateTime expiresAt) {}
     public record TaskPaper(UUID versionId, int durationMinutes) {}
     public record Question(int position, int groupPosition, String groupName, UUID questionId,
@@ -100,7 +100,7 @@ public class AttemptRepository {
                         row.getString("status"), row.getObject("started_at", OffsetDateTime.class),
                         row.getObject("deadline_at", OffsetDateTime.class), row.getInt("version"),
                         row.getObject("frozen_at", OffsetDateTime.class), row.getString("freeze_reason"),
-                        row.getObject("automatic_score_minor", Integer.class), row.getObject("final_score_minor", Integer.class))).optional();
+                        row.getObject("automatic_score_minor", Long.class), row.getObject("final_score_minor", Long.class))).optional();
     }
 
     public Optional<TaskPaper> eligibleTaskPaper(UUID owner, UUID task, UUID paper) {
@@ -152,7 +152,7 @@ public class AttemptRepository {
                     row.getObject("started_at", OffsetDateTime.class),
                     row.getObject("deadline_at", OffsetDateTime.class), row.getInt("version"),
                     row.getObject("frozen_at", OffsetDateTime.class), row.getString("freeze_reason"),
-                    row.getObject("automatic_score_minor", Integer.class), row.getObject("final_score_minor", Integer.class))).optional();
+                    row.getObject("automatic_score_minor", Long.class), row.getObject("final_score_minor", Long.class))).optional();
     }
 
     public List<UUID> due(OffsetDateTime now) {
@@ -196,7 +196,7 @@ public class AttemptRepository {
                         row.getObject("score_minor", Integer.class))).list();
     }
 
-    public void freeze(UUID attempt, OffsetDateTime now, String reason, boolean subjective, int automaticScore) {
+    public void freeze(UUID attempt, OffsetDateTime now, String reason, boolean subjective, long automaticScore) {
         jdbc.sql("""
                 UPDATE attempts SET status = :status, frozen_at = :now, freeze_reason = :reason,
                     automatic_score_minor = :score, final_score_minor = :finalScore, version = version + 1

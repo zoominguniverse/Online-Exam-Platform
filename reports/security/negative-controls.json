@@ -1,0 +1,26 @@
+{
+  "startedAt": "2026-12-04T18:39:24.858Z",
+  "controls": [
+    {
+      "name": "assertion-scanner-advisory-negative-controls",
+      "passed": true,
+      "exitCode": 0
+    },
+    {
+      "name": "real-gitleaks-synthetic-token",
+      "passed": true,
+      "exitCode": 1,
+      "rules": [
+        "github-pat",
+        "generic-api-key"
+      ]
+    },
+    {
+      "name": "exact-placeholder-only-allowlist",
+      "passed": true,
+      "exitCode": 0
+    }
+  ],
+  "passed": true,
+  "finishedAt": "2026-12-04T18:39:25.584Z"
+}

@@ -1,0 +1,119 @@
+{
+  "recordedAt": "2026-12-04T18:34:32.462937+00:00",
+  "baselineCommit": "059923d4b6840b0ce91f5600ef6d96971994da29",
+  "branch": "codex/harden-release-security",
+  "checks": [
+    {
+      "command": "node scripts/test.mjs",
+      "exitCode": 0,
+      "nodeTests": 6,
+      "javaTests": {
+        "tests": 28,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "javaSuites": [
+        {
+          "tests": 26,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      ]
+    },
+    {
+      "command": "npm --prefix web run build",
+      "exitCode": 0,
+      "builds": 2
+    },
+    {
+      "command": "openspec validate harden-release-security --strict",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    }
+  ],
+  "oldMigrations": [
+    {
+      "file": "backend/src/main/resources/db/migration/V10__attempt_answers.sql",
+      "sha256": "57b51522f1e227eadf0362a2ffa5ad2b522cda0406304db20a268ae172b4a00c",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V11__attempt_freezing.sql",
+      "sha256": "ca70f096cc0108e0b34e890a641b3b6bcb7a5266e08b3c1b85b9188f72f6bc2d",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V12__learning_and_communication.sql",
+      "sha256": "8e92bd14dc47fde65f0579cb764cc6c0a170673ab1b82528811ac6e6f241e719",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V13__deletion_ledger_compatibility.sql",
+      "sha256": "54363726d30b1a051f3d20d645b9328f9b2d44b475afe9b996a4b743511777b5",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V1__create_grades.sql",
+      "sha256": "dd994f25bd3dfde631ed850f7569fce956b95a9ec720968e038edddc1ff41cef",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V2__identity.sql",
+      "sha256": "10aae112d9d133479e44121726ae0d7b852a1d58207da4f3a296b413f2301365",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V3__wechat_identity.sql",
+      "sha256": "a7b3a8b2f90c62675ebb83889704bdf8474684094512d24ad2cff5425cf07515",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V4__question_bank.sql",
+      "sha256": "e9a540082fc11afa8f784af24051faa6bd68e8f79a652a36f4499a0f4ecd7275",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V5__private_attachments.sql",
+      "sha256": "2b98dc3dd175923be1d98bba3b907ddfbbfb0dad5387e31a6bb4c13fefe74934",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V6__paper_authoring.sql",
+      "sha256": "8d0a60019a66307baf7fa122e8958dac373577747b4d3d9a8cb3ebb6551c9aa0",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V7__task_assignment.sql",
+      "sha256": "fa0ec263a8c04203ea392c6b21d88d604b928ab257ed960e23cbfbf9fba831ec",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V8__attempt_start.sql",
+      "sha256": "4c7e75bd0474beceb06ca423e296ac76b8fd9354b5b919a74b91b07250ab9e5b",
+      "unchanged": true
+    },
+    {
+      "file": "backend/src/main/resources/db/migration/V9__task_attempt_integrity.sql",
+      "sha256": "20a7c4c7ddfca24b05beecf6fa75242fc88d79d8b148f7feb54b42b480633c3b",
+      "unchanged": true
+    }
+  ],
+  "passed": true
+}

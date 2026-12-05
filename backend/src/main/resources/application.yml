@@ -22,8 +22,11 @@ spring:
       fail-on-trailing-tokens: true
 server:
   shutdown: graceful
+  forward-headers-strategy: ${SERVER_FORWARD_HEADERS_STRATEGY:NONE}
   tomcat:
     max-swallow-size: 2MB
+    remoteip:
+      internal-proxies: ${EXAM_TRUSTED_PROXY_REGEX:(?!)}
 spring.lifecycle.timeout-per-shutdown-phase: 30s
 logging:
   structured:

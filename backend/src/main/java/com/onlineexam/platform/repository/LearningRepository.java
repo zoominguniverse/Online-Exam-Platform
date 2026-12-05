@@ -76,8 +76,8 @@ public class LearningRepository {
                     OffsetDateTime frozen = row.getObject("frozen_at", OffsetDateTime.class);
                     OffsetDateTime deadline = row.getObject("deadline_at", OffsetDateTime.class);
                     var end = frozen == null ? started : frozen.isAfter(deadline) ? deadline : frozen;
-                    Integer automatic = row.getObject("automatic_score_minor", Integer.class);
-                    Integer total = row.getObject("final_score_minor", Integer.class);
+                    Long automatic = row.getObject("automatic_score_minor", Long.class);
+                    Long total = row.getObject("final_score_minor", Long.class);
                     return new Summary(row.getObject("id", UUID.class), row.getObject("owner_id", UUID.class),
                             "DELETED".equals(row.getString("user_status")) ? "已删除账号" : row.getString("username"),
                             row.getObject("paper_id", UUID.class), row.getObject("subject_id", UUID.class), row.getString("name"),
@@ -110,7 +110,7 @@ public class LearningRepository {
         jdbc.sql("UPDATE attempt_results SET score_minor=:score WHERE attempt_id=:id AND question_id=:question")
                 .param("id",id).param("question",question).param("score",score).update();
     }
-    public void complete(UUID id, UUID owner, int score, OffsetDateTime now) {
+    public void complete(UUID id, UUID owner, long score, OffsetDateTime now) {
         jdbc.sql("INSERT INTO gradings(attempt_id,owner_id,source,confirmed_at,final_score_minor) VALUES (:id,:owner,'SELF',:now,:score)")
                 .param("id",id).param("owner",owner).param("now",now).param("score",score).update();
         jdbc.sql("UPDATE attempts SET status='COMPLETED',final_score_minor=:score,version=version+1 WHERE id=:id AND status='WAIT_SELF_GRADE'")

@@ -1,0 +1,76 @@
+{
+  "recordedAt": "2026-12-04T18:40:05.239832+00:00",
+  "removedAnonymousTestVolumes": [
+    {
+      "name": "1bca74f146f156ad3313d3e859ac4001d0d8ed2863439f778d282f3ae665fe7e",
+      "createdAt": "2026-12-04T18:33:33Z"
+    },
+    {
+      "name": "5ca0904e4ba6d6cb3e24b12e62efcca2a00c9d22dac63267eb426160827d2440",
+      "createdAt": "2026-12-04T18:33:03Z"
+    },
+    {
+      "name": "53bf1fbf4853a253c521a06273321378d50f46b752c41cf2adedf9e957491463",
+      "createdAt": "2026-12-04T18:32:32Z"
+    },
+    {
+      "name": "94dc9112cd060864902504598ad467dcc15374694b78e4b004f21d52e58f24dd",
+      "createdAt": "2026-12-04T18:22:31Z"
+    },
+    {
+      "name": "0264de1d1e61fac17872eeb9b55e50c09cc0270e6e10be181cf595c9f65c2083",
+      "createdAt": "2026-12-04T18:26:07Z"
+    },
+    {
+      "name": "318b3dfab59a40c8d72647b519db1518ffd7d7952372e0a31b7a0d0eef8b9ac1",
+      "createdAt": "2026-12-04T18:23:09Z"
+    },
+    {
+      "name": "751fc2285e8bf45eae1e3a95f5c2fb52b810f24319ac5312d1b4cfe03127e71f",
+      "createdAt": "2026-12-04T18:23:03Z"
+    },
+    {
+      "name": "1193b34d7df29831164128cc898cfd3ab66b9d3c60de5d1b8195173c43f85b49",
+      "createdAt": "2026-12-04T18:25:56Z"
+    },
+    {
+      "name": "06437b670898f5ab3260add6ff60fed4476e08138cd5893747f83a1919754683",
+      "createdAt": "2026-12-04T18:22:23Z"
+    },
+    {
+      "name": "7959a324db8730630332c2e5070c230d9c15f3f70aa3ad045b9f3edf7921eabc",
+      "createdAt": "2026-12-04T18:33:22Z"
+    },
+    {
+      "name": "a7bd5eca0774871abddd53f826e7fde610cae6bc668a8ba79696469f79b8ee36",
+      "createdAt": "2026-12-04T18:25:50Z"
+    },
+    {
+      "name": "a48a8ff78affd94dc0ba90267bfe150d1331cbbb6cb2af5cc42b9b7766c0c933",
+      "createdAt": "2026-12-04T18:33:10Z"
+    },
+    {
+      "name": "b8793f8c9acd81c65644dcbab5deb88aa9dde990c79fac9c942394692c00da5d",
+      "createdAt": "2026-12-04T18:22:44Z"
+    },
+    {
+      "name": "beadf5efbe5694d7484a2d5d13ce42ab543a193eeb08b1a7ba25c83158f5324a",
+      "createdAt": "2026-12-04T18:25:22Z"
+    },
+    {
+      "name": "e58e67a14f66f36a85a7461087607810ef4d2718f887e7bfb01ee2f920ba4bad",
+      "createdAt": "2026-12-04T18:23:19Z"
+    },
+    {
+      "name": "efec87f1384a4137fb71ead949296019d79ece2d8d4386965802f80e5264fc14",
+      "createdAt": "2026-12-04T18:24:35Z"
+    },
+    {
+      "name": "fcd72a66953e59e7261ed45fe261c87d399b9679167f3048cda9e38f445c24a3",
+      "createdAt": "2026-12-04T18:26:18Z"
+    }
+  ],
+  "count": 17,
+  "scope": "Only exact creation times of earlier isolated hardening runs; no pruning or other project volumes",
+  "passed": true
+}

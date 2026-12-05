@@ -36,7 +36,7 @@ public class AttemptLifecycle {
     public void freeze(Attempt attempt, OffsetDateTime now, String reason) {
         if (!"IN_PROGRESS".equals(attempt.status())) return;
         boolean subjective = false;
-        int total = 0;
+        long total = 0;
         for (var question : attempts.gradingQuestions(attempt.id())) {
             boolean pending = Set.of("GAP", "SHORT").contains(question.type());
             subjective |= pending;

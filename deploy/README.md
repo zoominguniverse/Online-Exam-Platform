@@ -88,3 +88,14 @@ Web 门禁运行 Node/Java、真实浏览器、双入口构建、契约/严格�
 完整浏览器回归现包含10项用例。scripts/check-browser-evidence.mjs进一步核对必需场景结果及原始JSON；缺失跨会话验收/公式/入口记录会使完整测试入口非零退出，不能仅用剩余测试通过代替。带--grep的目标测试仍可独立执行，不计为完整门禁。
 
 Docker Hub临时不可达时，只在已经确认锁定摘要镜像可实际运行的主机上设置 EXAM_TEST_OFFLINE_IMAGES=1。Java/浏览器测试对自己的数据库设置pull_policy=never，运维脚本仅对随机exam-release-test-*/exam-restore-test-*项目使用--pull never；生产项目仍采用正常策略。缺镜像时明确失败，不换版本。浏览器就绪探针使用显式可引用的超时，避免Node在等待冷启动期间提前退出。
+# 交付安全配置（V14 起）
+
+生产 `migrate` 要求至少一个启用年级。在 `.env` 中设置
+`EXAM_INITIAL_GRADES_JSON='[{"id":"62f9b743-a13e-4267-8810-3f41c8120110","name":"2026级"}]'`，
+同一年级始终使用同一 UUID。相同配置可重复执行，不会重置年级状态、用户及历史引用；冲突、非法配置或首次缺少年级使初始化非零退出，业务初始化整体回滚。已有启用年级时可省略配置。开发种子开关用于本地演示，生产使用实际年级。
+
+生产网络默认 `172.30.83.0/24`，边缘 Nginx 固定 `172.30.83.10`，API 仅信任该地址。若部署机器已有相同网段，必须一起调整 Compose 网段、边缘地址和 `EXAM_TRUSTED_PROXY_REGEX`，随后复跑代理测试。直连默认 `SERVER_FORWARD_HEADERS_STRATEGY=NONE`；启用 `NATIVE` 时仍须设置限定的代理地址正则。不得使用信任全部地址的正则。Nginx 重写来源头；增加外层 HTTPS 代理前，须先配置 Nginx `set_real_ip_from` 和 `real_ip_header`，限定真实上游地址并单独验证。公开代理入口须由部署人员配置 HTTPS。
+
+V14 将三个累计分数字段扩为 bigint，旧 V1–V13 保持不变。升级前暂停写入、备份，并由迁移账号升级。产生超过 32 位整数上限的累计分数后，旧版本不能可靠读取这些行；回退必须使用支持 bigint 的兼容镜像。仅当数据范围和旧版读取已验证通过时才允许回退更旧镜像。第二天交付工作须验证实际发布和回退镜像组合。
+
+隔离验证：`node scripts/test-hardening.mjs --previous-image=<升级前V13镜像>`。该命令要求 Node 22.22.2、Docker、已构建的 `exam-hardening:local` 镜像，创建随机命名的独立 PostgreSQL、代理和客户端并清理，不接触已有部署数据库。结果见 `reports/security/hardening.json`。
