@@ -8,8 +8,9 @@ import { exportSource, revisions } from './lib/revision.mjs'
 const options = args()
 if (Object.keys(options).some(key => !['project', 'port'].includes(key))) throw new Error('Use --project NAME or --port PORT')
 const project = projectName(options.project ?? 'exam-delivery')
-const port = Number(options.port ?? 8080)
-if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid port')
+// An ephemeral Docker-assigned loopback port also works on Windows hosts with reserved port ranges.
+let port = Number(options.port ?? 0)
+if (!Number.isInteger(port) || port < 0 || port > 65535 || (options.port && port === 0)) throw new Error('Invalid port')
 const version = revisions()
 const directory = join(root, 'tmp', project)
 mkdirSync(directory, { recursive: true, mode: 0o700 })
@@ -75,6 +76,11 @@ try {
     ready(role + ' images built')
   }
   run('up', '-d', '--pull', 'missing', 'web', 'api-green')
+  const binding = /^127\.0\.0\.1:(\d+)$/.exec(run('port', 'web', '80'))
+  assert.ok(binding, 'Expected an assigned loopback port')
+  port = Number(binding[1])
+  report.port = port
+  report.origin = 'http://127.0.0.1:' + port
   const migration = run('ps', '-aq', 'migrate')
   assert.equal(docker(['inspect', '--format', '{{.State.Status}} {{.State.ExitCode}}', migration]), 'exited 0')
   report.enabledAdmins = Number(sql(project, "SELECT count(*) FROM users WHERE role='ADMIN' AND status='ENABLED'", envFile))

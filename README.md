@@ -1,6 +1,6 @@
 # Online-Exam-Platform
 
-在仓库根目录运行 `node scripts/deploy.mjs` 即可在本机部署。需要 Git、tar、Node 22.22.2 和 Docker Compose v2。默认学生端为 http://127.0.0.1:8080/student/ ，管理端为 http://127.0.0.1:8080/admin/ 。首次运行生成独立密码，管理员账号为 `admin`，密码保存在 Git 忽略的 `deploy/.env.delivery-exam-delivery`。部署步骤、复跑和证据见 [第二天交接](reports/day2/handoff.md)。
+在仓库根目录运行 `node scripts/deploy.mjs` 即可在本机部署。需要 Git、tar、Node 22.22.2 和 Docker Compose v2。Docker 自动选择可用的本机端口，命令会打印学生端地址；同端口的 `/admin/` 为管理端。可用 `--port 8080` 指定端口。首次运行生成独立密码，管理员账号为 `admin`，密码保存在 Git 忽略的 `deploy/.env.delivery-exam-delivery`。部署步骤、复跑和证据见 [第二天交接](reports/day2/handoff.md)。
 在线考试平台
 
 Java API、管理端和学生 Web按[新规约任务](openspec/changes/build-online-exam-platform/tasks.md)推进。[开发启动说明](deploy/README.md)包含 Docker、两个 Web 入口和测试命令。[构建依赖清单](docs/changes/build-online-exam-platform/dependencies.md)记录固定版本、许可证和安全公告。
