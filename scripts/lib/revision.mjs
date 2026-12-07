@@ -23,7 +23,7 @@ export function exportSource(commit, target) {
   const temp = mkdtempSync(join(target, 'archive-'))
   try {
     const archive = join(temp, 'source.tar')
-    git('archive', '--format=tar', '--output=' + archive, commit, 'backend', 'web', 'deploy', '.dockerignore')
+    git('-c', 'core.autocrlf=false', '-c', 'core.eol=lf', 'archive', '--format=tar', '--output=' + archive, commit, 'backend', 'web', 'deploy', '.dockerignore')
     execFileSync('tar', ['-xf', archive, '-C', target])
   } finally {
     rmSync(temp, { recursive: true, force: true })
