@@ -27,6 +27,7 @@ jobs:
         run: |
           node scripts/deploy.mjs
           cp tmp/exam-delivery/deployment.json tmp/exam-delivery/clean.json
+          node scripts/release.mjs --project exam-delivery --env-file deploy/.env.delivery-exam-delivery --target api-blue
           node scripts/deploy.mjs
       - run: npm --prefix web ci
       - run: npx --prefix web playwright install --with-deps chromium

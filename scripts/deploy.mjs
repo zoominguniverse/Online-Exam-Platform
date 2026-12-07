@@ -25,7 +25,9 @@ const ready = name => { report.steps.push(name); console.log(name) }
 const label = 'org.opencontainers.image.revision'
 const tags = (sha) => ({ api: 'exam-api:' + sha, web: 'exam-web:' + sha })
 const probe = async path => {
-  const response = await fetch('http://127.0.0.1:' + port + path, { signal: AbortSignal.timeout(4000) })
+  const response = await fetch('http://127.0.0.1:' + port + path, {
+    headers: { Connection: 'close' }, signal: AbortSignal.timeout(4000)
+  })
   assert.equal(response.status, 200, path)
   return response
 }
@@ -88,14 +90,23 @@ try {
   assert.ok(report.enabledAdmins > 0, 'Bootstrap requires an enabled administrator')
   ready('migration and initialization')
   await until(async () => (await (await probe('/readyz')).json()).status === 'UP', 'edge readiness', 180)
-  let response = await probe('/api/v1/version')
-  if (response.headers.get('X-Exam-Upstream') === 'api-blue:8080') {
+  const liveVersion = async () => {
+    let result
+    await until(async () => {
+      const response = await probe('/api/v1/version')
+      result = { upstream: response.headers.get('X-Exam-Upstream'), apiVersion: (await response.json()).data.apiVersion }
+      return true
+    }, 'edge version', 30)
+    return result
+  }
+  let response = await liveVersion()
+  if (response.upstream === 'api-blue:8080') {
     execFileSync(process.execPath, [join(root, 'scripts/release.mjs'), '--project', project,
       '--env-file', envFile, '--target', 'api-green'], { cwd: root, stdio: 'inherit' })
-    response = await probe('/api/v1/version')
+    response = await liveVersion()
   }
-  assert.equal(response.headers.get('X-Exam-Upstream'), 'api-green:8080')
-  assert.equal((await response.json()).data.apiVersion, 'v1')
+  assert.equal(response.upstream, 'api-green:8080')
+  assert.equal(response.apiVersion, 'v1')
   const grades = (await (await probe('/api/v1/catalog/grades')).json()).data
   assert.ok(grades.length > 0, 'Registration requires an enabled grade')
   report.gradeCount = grades.length
