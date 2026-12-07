@@ -98,7 +98,8 @@ const operations = {
       const gitDirectory = required('git', ['rev-parse','--path-format=absolute','--git-common-dir']).trim()
       for (const scope of ['worktree','history']) {
         const file='secrets-'+scope+'.json'; const dest=resolve(directory,file); rmSync(dest,{force:true})
-        const args=['run','--rm','-e','GIT_CONFIG_COUNT=1','-e','GIT_CONFIG_KEY_0=safe.directory','-e','GIT_CONFIG_VALUE_0=/history','-v',`${staging}:/repo:ro`,...(scope==='history'?['-v',`${gitDirectory}:/history:ro`]:[]),'-v',`${directory}:/evidence`,scanner,scope==='history'?'git':'dir',scope==='history'?'/history':'/repo','--config=/repo/.gitleaks.toml','--redact=100','--no-banner','--report-format=json','--report-path=/evidence/'+file,...(scope==='history'?['--log-opts=--all']:[])]
+        const owner = process.getuid ? ['--user', process.getuid()+':'+process.getgid()] : []
+        const args=['run','--rm',...owner,'-e','GIT_CONFIG_COUNT=1','-e','GIT_CONFIG_KEY_0=safe.directory','-e','GIT_CONFIG_VALUE_0=/history','-v',`${staging}:/repo:ro`,...(scope==='history'?['-v',`${gitDirectory}:/history:ro`]:[]),'-v',`${directory}:/evidence`,scanner,scope==='history'?'git':'dir',scope==='history'?'/history':'/repo','--config=/repo/.gitleaks.toml','--redact=100','--no-banner','--report-format=json','--report-path=/evidence/'+file,...(scope==='history'?['--log-opts=--all']:[])]
         const result=run('docker',args); commands.push({scope,exitCode:result.exitCode})
         try {
           const raw=JSON.parse(readFileSync(dest,'utf8'))

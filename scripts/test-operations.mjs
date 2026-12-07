@@ -63,7 +63,10 @@ try {
   const previous=await student.get('/me/attempts/'+attempt.id);assert.deepEqual(previous.savedAnswers,frozen.savedAnswers);assert.equal(previous.status,'COMPLETED')
   const browser=await chromium.launch({headless:true});try {
     const page=await browser.newPage();await page.goto(origin+'/student/login');await page.getByLabel('用户名').fill('OperationsStudent');await page.getByLabel('密码').fill(password);await page.getByRole('button',{name:'登录',exact:true}).click();await page.waitForURL('**/student/home')
-    await page.goto(origin+'/student/attempts/'+attempt.id);await page.getByRole('heading',{name:'第 1 题',exact:true}).waitFor();assert(await page.getByRole('radio').first().isChecked());await page.screenshot({path:join(directory,'previous-web-historical-answer.png'),fullPage:true})
+    await page.goto(origin+'/student/attempts/'+attempt.id)
+    await page.waitForURL('**/attempts/'+attempt.id+'/review')
+    await page.getByText('作答：甲',{exact:true}).waitFor()
+    await page.screenshot({path:join(directory,'previous-web-historical-answer.png'),fullPage:true})
   }finally{await browser.close()}
   run('scripts/release.mjs',['--env-file',networkFile(project),'--project',project,'--target','api-green','--web-image',env.EXAM_WEB_IMAGE]);check('rollback-to-real-previous-api-and-web-keeps-historical-answers')
   const inflight=await student.write('POST',`/me/papers/${paper.paper.id}/attempts`,undefined,'inflight-start')
