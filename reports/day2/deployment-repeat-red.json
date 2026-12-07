@@ -1,0 +1,57 @@
+{
+  "commit": "08a68c1324ead6bf97b1f05afca04f5081eb9497",
+  "previousCommit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "project": "exam-delivery",
+  "port": 32773,
+  "startedAt": "2026-12-07T15:23:07.409Z",
+  "passed": false,
+  "steps": [
+    "configuration",
+    "previous images built",
+    "candidate images built",
+    "migration and initialization"
+  ],
+  "initial": {
+    "containers": 5,
+    "volumes": 3
+  },
+  "images": {
+    "previous": {
+      "api": {
+        "tag": {
+          "repository": "exam-api",
+          "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+        },
+        "id": "sha256:52fc9c22c1135b9ef1be620ee2db52e306c4c0bad7ff48f68c164768f05ad341"
+      },
+      "web": {
+        "tag": {
+          "repository": "exam-web",
+          "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+        },
+        "id": "sha256:25a9803050a7c92b9755a37f40c1d0dca1a1098d6e3bc89740a6658022113870"
+      }
+    },
+    "candidate": {
+      "api": {
+        "tag": {
+          "repository": "exam-api",
+          "revisionTag": "08a68c1324ead6bf97b1f05afca04f5081eb9497"
+        },
+        "id": "sha256:b17d13ab5ea5acc06a63d68cd1a8d2562cecc4effa132b0a6aab3868bb5903d2"
+      },
+      "web": {
+        "tag": {
+          "repository": "exam-web",
+          "revisionTag": "08a68c1324ead6bf97b1f05afca04f5081eb9497"
+        },
+        "id": "sha256:acbb6b87015a8d807e956e83b85331a1c7ad7950efead7b10c8922951d6351f0"
+      }
+    }
+  },
+  "origin": "http://127.0.0.1:32773",
+  "enabledAdmins": 1,
+  "gradeCount": 1,
+  "error": "api-blue\n+ actual - expected\n\n+ 'sha256:6e49c0942aa7c3210add825da055657414b7e3903dd9d5f0ca290be4a09c9467'\n- 'sha256:52fc9c22c1135b9ef1be620ee2db52e306c4c0bad7ff48f68c164768f05ad341'\n",
+  "finishedAt": "2026-12-07T15:23:17.665Z"
+}

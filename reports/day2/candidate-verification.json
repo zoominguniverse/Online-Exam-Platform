@@ -1,0 +1,131 @@
+{
+  "commit": "b6ebf7e8439f57b5543d98b80ace45a9eee3ba30",
+  "worktree": "",
+  "sourceSha256": "6e05c467d2fbe47ed87e964f060dd66fbb29625f04ad19a2c5994bc72c6224e1",
+  "mode": "FULL",
+  "node": "v22.22.2",
+  "startedAt": "2026-12-07T20:06:30.347Z",
+  "finishedAt": "2026-12-07T20:07:51.394Z",
+  "passed": false,
+  "checks": [
+    {
+      "name": "regression",
+      "passed": true,
+      "exitCode": 0,
+      "counts": [
+        [
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "npm",
+      "passed": true,
+      "exitCode": 0,
+      "findings": [
+        {
+          "package": "echarts",
+          "severity": "MEDIUM"
+        },
+        {
+          "package": "katex",
+          "severity": "LOW"
+        }
+      ]
+    },
+    {
+      "name": "maven",
+      "passed": false,
+      "exitCode": 1,
+      "findings": [
+        {
+          "package": "org.springframework:spring-webmvc",
+          "version": "6.2.19",
+          "severity": "CRITICAL",
+          "id": "GHSA-j9f9-w8pj-32f8",
+          "applicability": "AFFECTED"
+        },
+        {
+          "package": "org.springframework:spring-web",
+          "version": "6.2.19",
+          "severity": "MEDIUM",
+          "id": "GHSA-549f-4rpc-3rw9",
+          "applicability": "AFFECTED"
+        },
+        {
+          "package": "org.springframework:spring-webmvc",
+          "version": "6.2.19",
+          "severity": "CRITICAL",
+          "id": "GHSA-pc63-qcmh-9cmg",
+          "applicability": "AFFECTED"
+        }
+      ]
+    },
+    {
+      "name": "secrets",
+      "passed": true,
+      "exitCode": 0,
+      "commands": [
+        {
+          "scope": "worktree",
+          "exitCode": 0
+        },
+        {
+          "scope": "history",
+          "exitCode": 0
+        }
+      ]
+    }
+  ],
+  "exitCode": 1,
+  "negativeControls": {
+    "startedAt": "2026-12-07T20:05:18.008Z",
+    "controls": [
+      {
+        "name": "assertion-scanner-advisory-negative-controls",
+        "passed": true,
+        "exitCode": 0
+      },
+      {
+        "name": "real-gitleaks-synthetic-token",
+        "passed": true,
+        "exitCode": 1,
+        "rules": [
+          "github-pat",
+          "generic-api-key"
+        ]
+      },
+      {
+        "name": "exact-placeholder-only-allowlist",
+        "passed": true,
+        "exitCode": 0
+      }
+    ],
+    "passed": true,
+    "finishedAt": "2026-12-07T20:05:19.219Z"
+  },
+  "suite": {
+    "node": [
+      "# tests 7",
+      "# pass 7",
+      "# fail 0",
+      "# skipped 0"
+    ],
+    "java": "[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0"
+  }
+}

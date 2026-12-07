@@ -1,0 +1,56 @@
+{
+  "commit": "e192276c011f73a3a14a51cb04ff316fb0db3e55",
+  "previousCommit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "project": "exam-delivery",
+  "port": 32775,
+  "startedAt": "2026-12-07T15:25:40.573Z",
+  "passed": false,
+  "steps": [
+    "configuration",
+    "previous images built",
+    "candidate images built",
+    "migration and initialization"
+  ],
+  "initial": {
+    "containers": 5,
+    "volumes": 3
+  },
+  "images": {
+    "previous": {
+      "api": {
+        "tag": {
+          "repository": "exam-api",
+          "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+        },
+        "id": "sha256:3bf93512291a277e6f02c284dc08a0555a87e0bef4cab632560ad99b05e6e25a"
+      },
+      "web": {
+        "tag": {
+          "repository": "exam-web",
+          "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+        },
+        "id": "sha256:4cc5e7fd1f2586ef9a273db3cc233707071c26ce87946079824914cd424af11c"
+      }
+    },
+    "candidate": {
+      "api": {
+        "tag": {
+          "repository": "exam-api",
+          "revisionTag": "e192276c011f73a3a14a51cb04ff316fb0db3e55"
+        },
+        "id": "sha256:250c788d746b731d5e0d32208d8d7bf30b2a71d19cf6848dd6a5a4cc86d8f980"
+      },
+      "web": {
+        "tag": {
+          "repository": "exam-web",
+          "revisionTag": "e192276c011f73a3a14a51cb04ff316fb0db3e55"
+        },
+        "id": "sha256:338986cdc5e1defa9b2fe39588c6f6d659bf16854610f80ee184b0397a35225a"
+      }
+    }
+  },
+  "origin": "http://127.0.0.1:32775",
+  "enabledAdmins": 1,
+  "error": "fetch failed",
+  "finishedAt": "2026-12-07T15:25:52.648Z"
+}

@@ -1,0 +1,55 @@
+{
+  "commit": "8f08a2c67bf2e619ccc48bd5e8df51cd4e3cdfc7",
+  "previousCommit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "project": "exam-day2-clean",
+  "port": 18381,
+  "startedAt": "2026-12-07T15:14:25.524Z",
+  "passed": false,
+  "steps": [
+    "configuration",
+    "previous images built",
+    "candidate images built",
+    "migration and initialization"
+  ],
+  "initial": {
+    "containers": 0,
+    "volumes": 0
+  },
+  "images": {
+    "previous": {
+      "api": {
+        "tag": {
+          "repository": "exam-api",
+          "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+        },
+        "id": "sha256:ac3019a0beb99e79be1629bc067c7021d028cf5b8c0e9b056b5fdd7fdb4a1f4d"
+      },
+      "web": {
+        "tag": {
+          "repository": "exam-web",
+          "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+        },
+        "id": "sha256:2c5b70ea63476554693161ddfcd0ac88aa9a4e1d50e7320ce335b713ed42f3d6"
+      }
+    },
+    "candidate": {
+      "api": {
+        "tag": {
+          "repository": "exam-api",
+          "revisionTag": "8f08a2c67bf2e619ccc48bd5e8df51cd4e3cdfc7"
+        },
+        "id": "sha256:7cdeaad6f9b9c2f7a02c50ea8488fd524591c9863522aa029b2bc4002da2a2d8"
+      },
+      "web": {
+        "tag": {
+          "repository": "exam-web",
+          "revisionTag": "8f08a2c67bf2e619ccc48bd5e8df51cd4e3cdfc7"
+        },
+        "id": "sha256:adaa93442133b63a1327e429fd2204ec54d3a544751a949268820eb6904d9974"
+      }
+    }
+  },
+  "enabledAdmins": 1,
+  "error": "Timeout: edge readiness (fetch failed)",
+  "finishedAt": "2026-12-07T15:16:29.309Z"
+}
