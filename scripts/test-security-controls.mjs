@@ -33,8 +33,8 @@ try {
 } catch(error) { report.passed=false; report.error=error.message }
 finally {
   rmSync(directory,{recursive:true,force:true})
-  report.finishedAt=new Date().toISOString();mkdirSync(resolve(root,'reports/security'),{recursive:true})
-  writeFileSync(resolve(root,'reports/security/negative-controls.json'),JSON.stringify(report,null,2)+'\n')
+  report.finishedAt=new Date().toISOString();const output=process.env.EXAM_CI_EVIDENCE==='1'?'tmp/ci-security':'reports/security';mkdirSync(resolve(root,output),{recursive:true})
+  writeFileSync(resolve(root,output,'negative-controls.json'),JSON.stringify(report,null,2)+'\n')
 }
 console.log(report.passed?'Security negative controls: PASS':'Security negative controls: FAIL')
 process.exitCode=report.passed?0:1

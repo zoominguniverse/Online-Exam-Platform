@@ -4,12 +4,13 @@ import { cpSync,mkdirSync,readFileSync,writeFileSync,openSync,closeSync } from '
 import { resolve,join } from 'node:path'
 import { spawnSync } from 'node:child_process'
 if(process.versions.node!=='22.22.2')throw new Error('Use Node 22.22.2')
+import { revisions } from './lib/revision.mjs'
 const directory=resolve('tmp/exam-mutations-'+randomBytes(5).toString('hex'));mkdirSync(directory,{recursive:true})
 const cases=[
  {name:'objective-score',file:'service/AttemptLifecycle.java',from:'return reference.equals(selected);',to:'return true;',test:'gradesUnorderedPartialExtraAndMissingSelectionsUsingSnapshotIntegers'},
  {name:'attempt-owner',file:'repository/AttemptRepository.java',from:'FROM attempts WHERE id = :attempt AND owner_id = :owner',to:'FROM attempts WHERE id = :attempt AND CAST(:owner AS uuid) IS NOT NULL',test:'savesWholeAnswerSetWithVersionAndDeadlineChecks'}
 ]
-const report={startedAt:new Date().toISOString(),cases:[],passed:false}
+const report={...revisions(),startedAt:new Date().toISOString(),cases:[],passed:false}
 for(const mutation of cases) {
  const context=join(directory,mutation.name);cpSync('backend',context,{recursive:true,filter:path=>!path.split(/[\\/]/).includes('target')})
  const file=join(context,'src/main/java/com/onlineexam/platform',mutation.file);const original=readFileSync(file,'utf8')

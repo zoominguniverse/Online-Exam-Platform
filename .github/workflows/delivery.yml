@@ -1,0 +1,58 @@
+name: Delivery
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, codex/day2-delivery]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: delivery-deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.2
+      - run: node scripts/test.mjs
+      - run: node scripts/deploy.mjs
+      - run: npm --prefix web ci
+      - run: npx --prefix web playwright install --with-deps chromium
+      - run: node scripts/test-operations.mjs --skip-capacity
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: delivery-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            tmp/exam-delivery/deployment.json
+            tmp/exam-release-test-*/report.json
+  security:
+    env:
+      EXAM_CI_EVIDENCE: '1'
+    name: delivery-security
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.22.2
+      - run: node scripts/test-security-controls.mjs
+      - name: Run complete security gate
+        run: node scripts/check-security.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: security-${{ github.sha }}-${{ github.run_attempt }}
+          path: tmp/ci-security/
