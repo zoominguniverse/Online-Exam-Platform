@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
 import { randomBytes } from 'node:crypto'
 import { closeSync, existsSync, linkSync, mkdirSync, mkdtempSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -87,15 +88,29 @@ try {
   assert.ok(report.enabledAdmins > 0, 'Bootstrap requires an enabled administrator')
   ready('migration and initialization')
   await until(async () => (await (await probe('/readyz')).json()).status === 'UP', 'edge readiness', 180)
-  const response = await probe('/api/v1/version')
-  assert.equal(response.headers.get('X-Exam-Upstream'), 'api-green:8080', 'Check persistent active routing before redeploying')
+  let response = await probe('/api/v1/version')
+  if (response.headers.get('X-Exam-Upstream') === 'api-blue:8080') {
+    execFileSync(process.execPath, [join(root, 'scripts/release.mjs'), '--project', project,
+      '--env-file', envFile, '--target', 'api-green'], { cwd: root, stdio: 'inherit' })
+    response = await probe('/api/v1/version')
+  }
+  assert.equal(response.headers.get('X-Exam-Upstream'), 'api-green:8080')
   assert.equal((await response.json()).data.apiVersion, 'v1')
   const grades = (await (await probe('/api/v1/catalog/grades')).json()).data
   assert.ok(grades.length > 0, 'Registration requires an enabled grade')
   report.gradeCount = grades.length
   for (const path of ['/admin/login', '/student/login']) assert.match(await (await probe(path)).text(), /<div id="root"|<div id="app"/)
   for (const [service, built] of [['api-blue', report.images.previous.api], ['api-green', report.images.candidate.api], ['web', report.images.candidate.web]]) {
-    assert.equal(docker(['inspect', '--format', '{{.Image}}', run('ps', '-q', service)]), built.id, service)
+    const container = run('ps', '-q', service)
+    built.runningId = docker(['inspect', '--format', '{{.Image}}', container])
+    if (built.runningId !== built.id) {
+      // Build attestations can change the OCI index while Compose keeps the identical platform image.
+      const manifest = JSON.parse(docker(['inspect', '--format', '{{json .ImageManifestDescriptor}}', container]))
+      const platform = [manifest.platform.os, manifest.platform.architecture, manifest.platform.variant].filter(Boolean).join('/')
+      const expected = docker(['image', 'inspect', '--platform', platform, '--format', '{{.Id}}', built.tag])
+      assert.equal(manifest.digest, expected, service)
+      built.platformManifest = manifest.digest
+    }
   }
   ready('edge readiness, version, grades, both Web clients and running image IDs')
   report.passed = true

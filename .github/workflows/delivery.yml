@@ -23,7 +23,11 @@ jobs:
         with:
           node-version: 22.22.2
       - run: node scripts/test.mjs
-      - run: node scripts/deploy.mjs
+      - name: Deploy on empty volumes, then repeat with the same configuration
+        run: |
+          node scripts/deploy.mjs
+          cp tmp/exam-delivery/deployment.json tmp/exam-delivery/clean.json
+          node scripts/deploy.mjs
       - run: npm --prefix web ci
       - run: npx --prefix web playwright install --with-deps chromium
       - run: node scripts/test-operations.mjs --skip-capacity
@@ -32,7 +36,7 @@ jobs:
         with:
           name: delivery-${{ github.sha }}-${{ github.run_attempt }}
           path: |
-            tmp/exam-delivery/deployment.json
+            tmp/exam-delivery/*.json
             tmp/exam-release-test-*/report.json
   security:
     env:
