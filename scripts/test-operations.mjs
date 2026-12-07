@@ -39,7 +39,18 @@ try {
   report.images = Object.fromEntries([env.EXAM_BLUE_IMAGE, previousWeb, env.EXAM_GREEN_IMAGE, env.EXAM_WEB_IMAGE].map(tag => [tag,docker(['image','inspect','--format','{{.Id}}',tag])]))
   compose(project,['up','-d','web','api-green'])
   const origin='http://127.0.0.1:'+port
-  await until(async()=>{const response=await fetch(origin+'/readyz',{signal:AbortSignal.timeout(3000)});report.lastStartupStatus=response.status;report.lastStartupBody=await response.text();return response.ok},'production startup')
+  await until(async () => {
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 3000)
+    try {
+      const response = await fetch(origin + '/readyz', { headers: { Connection: 'close' }, signal: controller.signal })
+      report.lastStartupStatus = response.status
+      report.lastStartupBody = await response.text()
+      return response.ok
+    } finally {
+      clearTimeout(timeout)
+    }
+  }, 'production startup')
   assert((await fetch(origin+'/admin/attempts/unknown')).ok);assert((await fetch(origin+'/student/records')).ok)
   check('production-spa-and-health-routes')
   const admin=new Api(origin,{fresh:true});await admin.login('admin',env.EXAM_BOOTSTRAP_ADMIN_PASSWORD)
