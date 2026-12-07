@@ -1,0 +1,59 @@
+{
+  "commit": "07926ae10a4be2775ec4c3ef7dc91c1c39ffbaa1",
+  "previousCommit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "scope": "platform",
+  "startedAt": "2026-12-07T21:10:14.885Z",
+  "checks": [
+    {
+      "command": "E:\\Projects\\Online-Exam-Platform\\tmp\\toolchain\\node-v22.22.2-win-x64\\node.exe scripts/test.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "E:\\Projects\\Online-Exam-Platform\\tmp\\toolchain\\node-v22.22.2-win-x64\\node.exe scripts/test-browser.mjs",
+      "exitCode": 0
+    },
+    {
+      "command": "npm --prefix web run build",
+      "exitCode": 0
+    },
+    {
+      "command": "E:\\Projects\\Online-Exam-Platform\\tmp\\toolchain\\node-v22.22.2-win-x64\\node.exe scripts/check-contracts.cjs",
+      "exitCode": 0
+    },
+    {
+      "command": "openspec validate build-online-exam-platform --strict",
+      "exitCode": 0
+    },
+    {
+      "command": "git diff --check",
+      "exitCode": 0
+    },
+    {
+      "name": "operations-and-capacity",
+      "passed": true,
+      "evidence": [
+        "tmp\\exam-release-test-fb0102b378\\report.json"
+      ],
+      "archivedEvidence": "operations.json"
+    },
+    {
+      "name": "paired-release-and-recovery",
+      "passed": true,
+      "evidence": [
+        "tmp\\exam-release-test-72c126af6d\\report.json",
+        "tmp\\exam-release-test-fb0102b378\\report.json"
+      ],
+      "archivedEvidence": "operations.json"
+    },
+    {
+      "name": "mutation-assertions",
+      "passed": true,
+      "evidence": [
+        "tmp\\exam-mutations-ca129cce5c\\report.json"
+      ],
+      "archivedEvidence": "mutations.json"
+    }
+  ],
+  "passed": true,
+  "finishedAt": "2026-12-07T21:12:46.451Z"
+}

@@ -1,0 +1,197 @@
+{
+  "timestamp": "2026-12-07T20:54:50.124Z",
+  "node": "v22.22.2",
+  "browser": "158.0.8127.18",
+  "project": "exam-browser-9ca2c5c35f",
+  "evidence": [
+    {
+      "name": "saved-refresh",
+      "attemptId": "031b3d20-dbf0-4b41-ae67-88d8a1a78f5d",
+      "version": 2,
+      "answers": [
+        {
+          "questionId": "04581e41-1b7f-49de-ac28-bbcb9f13b681",
+          "answer": {
+            "texts": [
+              "填空输入"
+            ]
+          }
+        },
+        {
+          "questionId": "ac65f7af-5525-4139-abee-1f3ec7249c63",
+          "answer": {
+            "optionIds": [
+              "A",
+              "B"
+            ]
+          }
+        },
+        {
+          "questionId": "d2fa74df-357a-4db1-bdd5-b3b668dbfbf5",
+          "answer": {
+            "optionId": "true"
+          }
+        },
+        {
+          "questionId": "e11e1d37-663f-4cce-88d7-c8e7b5f5e10a",
+          "answer": {
+            "optionId": "A"
+          }
+        },
+        {
+          "questionId": "ff8c6e49-4e2d-495a-9135-65d6149247de",
+          "answer": {
+            "text": "服务器确认的简答"
+          }
+        }
+      ],
+      "database": {
+        "status": "IN_PROGRESS",
+        "version": 2,
+        "deadlineAt": "2026-12-07T21:14:20.386748+00:00",
+        "freezeReason": null,
+        "finalScoreMinor": null,
+        "answers": [
+          {
+            "questionId": "04581e41-1b7f-49de-ac28-bbcb9f13b681",
+            "answer": {
+              "texts": [
+                "填空输入"
+              ]
+            }
+          },
+          {
+            "questionId": "ac65f7af-5525-4139-abee-1f3ec7249c63",
+            "answer": {
+              "optionIds": [
+                "A",
+                "B"
+              ]
+            }
+          },
+          {
+            "questionId": "d2fa74df-357a-4db1-bdd5-b3b668dbfbf5",
+            "answer": {
+              "optionId": "true"
+            }
+          },
+          {
+            "questionId": "e11e1d37-663f-4cce-88d7-c8e7b5f5e10a",
+            "answer": {
+              "optionId": "A"
+            }
+          },
+          {
+            "questionId": "ff8c6e49-4e2d-495a-9135-65d6149247de",
+            "answer": {
+              "text": "服务器确认的简答"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "offline-pending",
+      "attemptId": "e0f056cc-15cb-4b50-a9d1-b3c46b1e4ef3",
+      "serverVersion": 1,
+      "localDraftRetained": true,
+      "database": {
+        "status": "IN_PROGRESS",
+        "version": 1,
+        "deadlineAt": "2026-12-07T21:14:23.204136+00:00",
+        "freezeReason": null,
+        "finalScoreMinor": null,
+        "answers": []
+      }
+    },
+    {
+      "name": "online-recovered",
+      "attemptId": "e0f056cc-15cb-4b50-a9d1-b3c46b1e4ef3",
+      "version": 2,
+      "database": {
+        "status": "IN_PROGRESS",
+        "version": 2,
+        "deadlineAt": "2026-12-07T21:14:23.204136+00:00",
+        "freezeReason": null,
+        "finalScoreMinor": null,
+        "answers": [
+          {
+            "questionId": "ff8c6e49-4e2d-495a-9135-65d6149247de",
+            "answer": {
+              "text": "离线保留的答案"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "version-conflict",
+      "attemptId": "2584b3bb-bbc4-4093-9959-6aa1b00d4e03",
+      "serverVersion": 2,
+      "localDraftRetained": true,
+      "database": {
+        "status": "IN_PROGRESS",
+        "version": 2,
+        "deadlineAt": "2026-12-07T21:14:26.925327+00:00",
+        "freezeReason": null,
+        "finalScoreMinor": null,
+        "answers": [
+          {
+            "questionId": "ff8c6e49-4e2d-495a-9135-65d6149247de",
+            "answer": {
+              "text": "先保存的服务器答案"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "lost-response-reconciled",
+      "attemptId": "cc880050-d177-48a4-98c1-fa4233e9caf2",
+      "version": 3,
+      "database": {
+        "status": "IN_PROGRESS",
+        "version": 3,
+        "deadlineAt": "2026-12-07T21:14:30.258008+00:00",
+        "freezeReason": null,
+        "finalScoreMinor": null,
+        "answers": [
+          {
+            "questionId": "ff8c6e49-4e2d-495a-9135-65d6149247de",
+            "answer": {
+              "text": "保存期间继续编辑的答案"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "account-switch",
+      "oldAttemptId": "c10e6f34-f65c-4d5e-9dd5-09fe24133801",
+      "oldAnswersHidden": true,
+      "oldDraftsCleared": true
+    },
+    {
+      "name": "restart-deadline",
+      "attemptId": "56bf868d-4bc4-4609-b832-de0188b52b15",
+      "apiProcessRestarted": true,
+      "frozenBeforeClientReconnect": true,
+      "offlineAnswerExcluded": true,
+      "database": {
+        "status": "WAIT_SELF_GRADE",
+        "version": 3,
+        "deadlineAt": "2026-12-07T20:54:34.110715+00:00",
+        "freezeReason": "DEADLINE",
+        "finalScoreMinor": null,
+        "answers": [
+          {
+            "questionId": "ff8c6e49-4e2d-495a-9135-65d6149247de",
+            "answer": {
+              "text": "停机前确认的答案"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

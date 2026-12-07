@@ -1,0 +1,28 @@
+{
+  "revision": "07926ae10a4be2775ec4c3ef7dc91c1c39ffbaa1",
+  "checkedAt": "2026-12-07T20:56:25.574Z",
+  "project": "exam-day3-demo",
+  "readiness": "UP",
+  "admin": {
+    "username": "hs-math-lead",
+    "tasks": 27
+  },
+  "students": [
+    {
+      "username": "hs1-001",
+      "tasks": 9,
+      "papersPerTask": 3
+    },
+    {
+      "username": "hs2-001",
+      "tasks": 9,
+      "papersPerTask": 3
+    },
+    {
+      "username": "hs3-001",
+      "tasks": 9,
+      "papersPerTask": 3
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,15 @@
+{
+  "commit": "07926ae10a4be2775ec4c3ef7dc91c1c39ffbaa1",
+  "command": "node scripts/test.mjs --negative-control --java-test=VersionIntegrationTest",
+  "expectedExitCode": 1,
+  "exitCode": 1,
+  "evidence": [
+    "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 4.244 s <<< FAILURE! -- in com.onlineexam.platform.VersionIntegrationTest",
+    "expected: \"deliberately-invalid\"",
+    "but was: \"v1\"",
+    "expected: \"deliberately-invalid\"",
+    "but was: \"v1\"",
+    "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0",
+    "[INFO] BUILD FAILURE"
+  ]
+}

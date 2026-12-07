@@ -1,0 +1,25 @@
+{
+  "commit": "07926ae10a4be2775ec4c3ef7dc91c1c39ffbaa1",
+  "previousCommit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "startedAt": "2026-12-07T21:09:23.686Z",
+  "cases": [
+    {
+      "name": "objective-score",
+      "test": "gradesUnorderedPartialExtraAndMissingSelectionsUsingSnapshotIntegers",
+      "killed": true,
+      "exitCode": 1,
+      "originalSha256": "75e3420131f153c70a46e841a22914b3c3e29ce5cefd5a3c225d0a451120c8e8",
+      "assertion": "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.277 s <<< FAILURE! -- in com.onlineexam.platform.IdentityIntegrationTest"
+    },
+    {
+      "name": "attempt-owner",
+      "test": "savesWholeAnswerSetWithVersionAndDeadlineChecks",
+      "killed": true,
+      "exitCode": 1,
+      "originalSha256": "b9314e564a58e2bd15b6fddc0d004c3c77240747cfdca46627297ba1ef0c1e69",
+      "assertion": "[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.826 s <<< FAILURE! -- in com.onlineexam.platform.IdentityIntegrationTest"
+    }
+  ],
+  "passed": true,
+  "finishedAt": "2026-12-07T21:10:14.685Z"
+}
