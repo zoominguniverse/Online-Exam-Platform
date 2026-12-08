@@ -2,7 +2,7 @@
 
 - **成员与分工**　chai2333（Git 作者 chai quangeng）负责后端基础与安全加固，见 `9b2d5ab`、`e2d0c5e` 和 `reports/review-0*.md`。zhengyi 实现答卷开始和草稿保存，见 `c63f6e9`。zoominguniverse 负责 Web 交付、一键部署、CI 和演示数据，见 `059923d`、`8f08a2c`、`1c9b6ba`。第三天验收与复跑证据见 `reports/day3/`。
 - **仓库与候选**　验收分支 `codex/day3-acceptance`，本地候选标签 `day3-candidate-07926ae` 指向 `07926ae10a4be2775ec4c3ef7dc91c1c39ffbaa1`，回退基线为 `e2d0c5ef7a5d1e04be726dddc781f3442c268cc4`。[项目仓库](https://github.com/zoominguniverse/Online-Exam-Platform) · [被测代码](https://github.com/zoominguniverse/Online-Exam-Platform/tree/07926ae10a4be2775ec4c3ef7dc91c1c39ffbaa1)
-- **演示视频下载地址**　待填写。
+- **演示视频下载地址**　(https://disk.pku.edu.cn/link/AR0F06B2EC76624A5AB2E12FD215E93AC6)
 - **Harness 与归档**　Codex（GPT-6），证据在 `reports/`。报告日期为 2026 年 12 月 8 日。[第 11 课要求](https://devops.hello1023.com/%E8%AF%BE%E4%BB%B6/%E7%AC%AC11%E8%AF%BE-%E8%AF%BE%E4%BB%B6-%E5%B1%95%E7%A4%BA%E4%B8%8E%E5%A4%8D%E7%9B%98/index.html) · [报告示例](https://devops.hello1023.com/%E8%AF%BE%E4%BB%B6/%E7%AC%AC11%E8%AF%BE-%E8%AF%BE%E4%BB%B6-%E5%B1%95%E7%A4%BA%E4%B8%8E%E5%A4%8D%E7%9B%98/report-template.html)
 
 ## 1 一句话介绍
