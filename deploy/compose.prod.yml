@@ -5,7 +5,7 @@ x-api-environment: &api-environment
   PRIVATE_STORAGE_ROOT: /var/lib/exam-platform/attachments
   JAVA_TOOL_OPTIONS: -XX:MaxRAMPercentage=70
   SERVER_FORWARD_HEADERS_STRATEGY: NATIVE
-  EXAM_TRUSTED_PROXY_REGEX: '172\.30\.83\.10'
+  EXAM_TRUSTED_PROXY_REGEX: '\Q${EXAM_NETWORK_PREFIX:-172.30.83}.10\E'
 
 services:
   db:
@@ -20,7 +20,7 @@ services:
       - database:/var/lib/postgresql/data
       - ./postgres/init-app-role.sql:/docker-entrypoint-initdb.d/10-init-app-role.sql:ro
     healthcheck:
-      test: [CMD, pg_isready, -U, exam_migrator, -d, exam_platform]
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, exam_migrator, -d, exam_platform]
       interval: 2s
       timeout: 2s
       retries: 30
@@ -73,12 +73,12 @@ services:
     depends_on: [api-blue]
     networks:
       default:
-        ipv4_address: 172.30.83.10
+        ipv4_address: ${EXAM_NETWORK_PREFIX:-172.30.83}.10
 networks:
   default:
     ipam:
       config:
-        - subnet: 172.30.83.0/24
+        - subnet: ${EXAM_NETWORK_PREFIX:-172.30.83}.0/24
 volumes:
   database:
   attachments:

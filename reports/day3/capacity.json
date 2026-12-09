@@ -1,0 +1,43 @@
+{
+  "commit": "07926ae10a4be2775ec4c3ef7dc91c1c39ffbaa1",
+  "project": "exam-release-test-fb0102b378",
+  "startedAt": "2026-12-07T20:57:47.952Z",
+  "durationSeconds": 608.7462907,
+  "activeSessions": 100,
+  "hardware": {
+    "hostCpu": "AMD Ryzen 7 9700X 8-Core Processor             ",
+    "hostLogicalCpus": 16,
+    "hostMemoryBytes": 16228810752,
+    "apiQuota": "2 CPU / 4 GiB",
+    "databaseQuota": "2 CPU / 2 GiB"
+  },
+  "data": {
+    "users": 103,
+    "attempts": 202
+  },
+  "lists": {
+    "count": 6000,
+    "p95Millis": 5.26569999998901,
+    "maxMillis": 15.378199999999197
+  },
+  "saves": {
+    "count": 12000,
+    "p95Millis": 11.191500000000815,
+    "maxMillis": 41.641199999983655
+  },
+  "submits": {
+    "count": 100,
+    "p95Millis": 292.25030000007246,
+    "maxMillis": 296.6685999999754
+  },
+  "deadlines": {
+    "count": 100,
+    "p95Millis": 2062.843,
+    "maxMillis": 2074.064,
+    "controlledTestDeadlines": true,
+    "includesHttpFallback": false
+  },
+  "successRate": 1,
+  "errors": [],
+  "passed": true
+}

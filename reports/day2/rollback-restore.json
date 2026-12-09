@@ -1,0 +1,63 @@
+{
+  "commit": "b6ebf7e8439f57b5543d98b80ace45a9eee3ba30",
+  "previousCommit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "project": "exam-release-test-c2a4631f2f",
+  "restored": "exam-restore-test-c2a4631f2f",
+  "startedAt": "2026-12-07T20:05:13.888Z",
+  "checks": [
+    {
+      "name": "previous-commit-image-built",
+      "commit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+    },
+    {
+      "name": "current-api-and-web-images-built",
+      "nginx": "nginx:1.30.6-alpine@sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311"
+    },
+    {
+      "name": "production-spa-and-health-routes"
+    },
+    {
+      "name": "blue-to-green-preserves-and-completes-existing-attempt",
+      "attemptId": "d66e2be4-ba92-4258-8a35-35dd9d4e2a16"
+    },
+    {
+      "name": "rollback-to-real-previous-api-and-web-keeps-historical-answers"
+    },
+    {
+      "name": "graceful-stop-commits-inflight-submission-once"
+    },
+    {
+      "name": "consistent-database-and-private-files-backup"
+    },
+    {
+      "name": "V14-bigint-value-survives-restore",
+      "minorUnits": 3000000000
+    },
+    {
+      "name": "isolated-restore-replays-newer-deletions-revokes-sessions-and-keeps-answers-images",
+      "project": "exam-restore-test-c2a4631f2f",
+      "sourceProject": "exam-release-test-c2a4631f2f",
+      "startedAt": "2026-12-07T20:06:32.949Z",
+      "restoredAt": "2026-12-07T20:06:39.034Z",
+      "restoreMillis": 6085,
+      "rpoSeconds": 15.089,
+      "deletionsReplayed": 1,
+      "oldSessionsRevoked": true,
+      "recoveryMillis": 16132,
+      "recoveryIncludesRuntimeLoginAndImage": true
+    },
+    {
+      "name": "database-outage-readiness-liveness-and-recovery"
+    }
+  ],
+  "images": {
+    "exam-release-test-c2a4631f2f-previous": "sha256:8849169668eec09986823b671df04f0a9b6183ed49cfd1700a420941886037ef",
+    "exam-release-test-c2a4631f2f-previous-web": "sha256:c7afab9ebbe99744174161c92e510e35e6d5bf39ffd9726ef9e9878d846075e8",
+    "exam-release-test-c2a4631f2f-current": "sha256:567e58812cda544f5bdc3a376ebb91a017cd36473299cb2bb289799008de17c5",
+    "exam-release-test-c2a4631f2f-web": "sha256:6f6cc9627dd2e60ee20a40f68b0c71c198651875d58a304e75b47274606a30b8"
+  },
+  "lastStartupStatus": 200,
+  "lastStartupBody": "{\"status\":\"UP\"}",
+  "passed": true,
+  "finishedAt": "2026-12-07T20:07:01.333Z"
+}

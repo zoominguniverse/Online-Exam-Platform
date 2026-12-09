@@ -1,0 +1,69 @@
+{
+  "startedAt": "2026-12-07T15:17:12.472Z",
+  "image": {
+    "repository": "exam-api",
+    "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+  },
+  "previous": "exam-day2-v13:059923d",
+  "node": "v22.22.2",
+  "cases": [
+    {
+      "name": "grades",
+      "startedAt": "2026-12-07T15:17:18.076Z",
+      "observations": {
+        "configuredGradeCount": 1,
+        "studentIdPreserved": true,
+        "invalidConfigurationsRejected": 7,
+        "disabledGradePreserved": true,
+        "emptyConfigurationRejected": true,
+        "maxNameLengthAccepted": 100
+      },
+      "passed": true
+    },
+    {
+      "name": "scores",
+      "startedAt": "2026-12-07T15:18:39.106Z",
+      "observations": {
+        "objective22": "21999999.78",
+        "mixed24WithEmptyLastAnswer": "22999999.77",
+        "objective200": "199999998.00",
+        "completedAttempts": 3,
+        "gradings": 1,
+        "illegalScoreCases": 4,
+        "studentAndAdminReads": true,
+        "idempotentSubmitAndSelfGrade": true
+      },
+      "passed": true
+    },
+    {
+      "name": "migration",
+      "startedAt": "2026-12-07T15:19:00.305Z",
+      "observations": {
+        "priorMigrationChecksums": "1|-1222263283\n2|1382207561\n3|1964723175\n4|459241144\n5|-973766898\n6|-1834314079\n7|570245491\n8|803428219\n9|-1826259960\n10|-800051129\n11|-1090071947\n12|-145476168\n13|-508251019",
+        "priorScorePreserved": "1.00",
+        "existingAttemptCompleted": "21999999.78",
+        "bigintColumns": 3
+      },
+      "passed": true
+    }
+  ],
+  "imageId": "sha256:ac3019a0beb99e79be1629bc067c7021d028cf5b8c0e9b056b5fdd7fdb4a1f4d",
+  "sourceCommit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "command": [
+    "node",
+    "scripts/test-hardening.mjs",
+    {
+      "repository": "exam-api",
+      "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+      "flag": "--image"
+    },
+    "--previous-image=exam-day2-v13:059923d",
+    "--case=grades,scores,migration",
+    "--output=tmp/day2-specialized.json"
+  ],
+  "java": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)",
+  "postgres": "postgres (PostgreSQL) 17.11 (Debian 17.11-1.pgdg13+2)",
+  "worktreeAtTestSha256": "96738e0978954ee5d4f05019dd74fa9bc05495cbe6771b8e8728cbe4f72a2389",
+  "finishedAt": "2026-12-07T15:19:26.626Z",
+  "passed": true
+}

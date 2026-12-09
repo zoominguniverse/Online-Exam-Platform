@@ -1,0 +1,61 @@
+{
+  "commit": "07926ae10a4be2775ec4c3ef7dc91c1c39ffbaa1",
+  "previousCommit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "project": "exam-delivery",
+  "port": 32781,
+  "startedAt": "2026-12-07T20:54:23.697Z",
+  "passed": true,
+  "steps": [
+    "configuration",
+    "previous images built",
+    "candidate images built",
+    "migration and initialization",
+    "edge readiness, version, grades, both Web clients and running image IDs"
+  ],
+  "initial": {
+    "containers": 5,
+    "volumes": 3
+  },
+  "images": {
+    "previous": {
+      "api": {
+        "tag": {
+          "repository": "exam-api",
+          "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+        },
+        "id": "sha256:c3a489e100a894e304f9a3ad2206bbb828ea33658667f0eb5a53251f9bc85a99",
+        "runningId": "sha256:d739ec078496ee9bbcc928727223d9acb5e9996be4340803aaa2fbbbd47f2863",
+        "platformManifest": "sha256:5400b71324b042826424114c0f3f978f10d48735a7409e6ce14cf5ec9aefecde"
+      },
+      "web": {
+        "tag": {
+          "repository": "exam-web",
+          "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+        },
+        "id": "sha256:c4e22adc5b95400cf439606ad4ee5b9ae12366af17d8cda94d4ae4929834f751"
+      }
+    },
+    "candidate": {
+      "api": {
+        "tag": {
+          "repository": "exam-api",
+          "revisionTag": "07926ae10a4be2775ec4c3ef7dc91c1c39ffbaa1"
+        },
+        "id": "sha256:9b43a4637b1bbcc2ecbdaa857e807cfe11cb17b155215cd5757b59f96f8d8d49",
+        "runningId": "sha256:9b43a4637b1bbcc2ecbdaa857e807cfe11cb17b155215cd5757b59f96f8d8d49"
+      },
+      "web": {
+        "tag": {
+          "repository": "exam-web",
+          "revisionTag": "07926ae10a4be2775ec4c3ef7dc91c1c39ffbaa1"
+        },
+        "id": "sha256:5076f467f09a2f5633b70ea7b4f254a63bc8096587336764c7b4bd61fd0b5618",
+        "runningId": "sha256:5076f467f09a2f5633b70ea7b4f254a63bc8096587336764c7b4bd61fd0b5618"
+      }
+    }
+  },
+  "origin": "http://127.0.0.1:32781",
+  "enabledAdmins": 1,
+  "gradeCount": 1,
+  "finishedAt": "2026-12-07T20:54:47.650Z"
+}

@@ -9,7 +9,8 @@ process.chdir(root)
 const all = ['regression', 'npm', 'maven', 'secrets']
 const steps = process.argv.find(v => v.startsWith('--steps='))?.slice(8).split(',') ?? all
 if (!steps.length || new Set(steps).size !== steps.length || steps.some(v => !all.includes(v)) || process.argv.slice(2).some(v => !v.startsWith('--steps='))) throw new Error('Use --steps=regression,npm,maven,secrets (partial runs are labelled TARGETED)')
-const directory = resolve(root, 'reports/security')
+const output = process.env.EXAM_CI_EVIDENCE === '1' ? 'tmp/ci-security' : 'reports/security'
+const directory = resolve(root, output)
 mkdirSync(directory, { recursive: true })
 const run = (cmd, args, options) => checkedCommand(cmd, args, { cwd: root, ...options })
 const save = (name, value) => writeFileSync(resolve(directory, name), JSON.stringify(value, null, 2) + '\n')
@@ -39,16 +40,19 @@ const operations = {
     const passed = result.exitCode === 0 && counts.some(c => c[0] >= 7 && c[1] === 0 && c[2] === 0 && c[3] === 0)
     const evidence = { command: ['node', ...command], exitCode: result.exitCode, counts, passed }
     save('regression.json',evidence)
-    return { ...evidence, exitCode: passed ? 0 : 1, evidence:'reports/security/regression.json' }
+    return { ...evidence, exitCode: passed ? 0 : 1, evidence:output+'/regression.json' }
   },
   npm() {
     const args = ['audit','--package-lock-only','--json','--prefix','web']
-    const result = run(process.platform === 'win32' ? 'npm.cmd' : 'npm', args)
+    const result = process.platform === 'win32'
+      ? run(process.execPath, [resolve(dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js'), ...args])
+      : run('npm', args)
+    if (result.error) throw new Error('npm audit could not start: ' + result.error)
     if (![0,1].includes(result.exitCode)) throw new Error('npm audit could not complete')
     const body = JSON.parse(result.stdout); const decision = assess(npmFindings(body))
     if (result.exitCode===1 && !decision.findings.length) throw new Error('npm failed without a complete vulnerability result')
     save('npm-audit.json',body)
-    return { ...decision, command:['npm',...args], exitCode:decision.passed ? 0 : 1, evidence:'reports/security/npm-audit.json' }
+    return { ...decision, command:['npm',...args], exitCode:decision.passed ? 0 : 1, evidence:output+'/npm-audit.json' }
   },
   async maven() {
     rmSync(resolve(directory,'maven-osv.json'),{force:true})
@@ -76,7 +80,7 @@ const operations = {
       }
       const decision=assess(findings)
       save('maven-osv.json',{checkedAt:new Date().toISOString(),tools,dependencies,queries,findings,passed:decision.passed})
-      return { dependencyCount:dependencies.length, tools, ...decision, exitCode:decision.passed ? 0 : 1, evidence:'reports/security/maven-osv.json' }
+      return { dependencyCount:dependencies.length, tools, ...decision, exitCode:decision.passed ? 0 : 1, evidence:output+'/maven-osv.json' }
     } finally { run('docker',['image','rm',tag]) }
   },
   secrets() {
@@ -91,9 +95,11 @@ const operations = {
         const target=resolve(staging,p); mkdirSync(dirname(target),{recursive:true}); copyFileSync(p,target)
       }
       const findings=[], commands=[]; let completed=true
+      const gitDirectory = required('git', ['rev-parse','--path-format=absolute','--git-common-dir']).trim()
       for (const scope of ['worktree','history']) {
         const file='secrets-'+scope+'.json'; const dest=resolve(directory,file); rmSync(dest,{force:true})
-        const args=['run','--rm','-e','GIT_CONFIG_COUNT=1','-e','GIT_CONFIG_KEY_0=safe.directory','-e','GIT_CONFIG_VALUE_0=/repo','-v',`${scope==='history'?root:staging}:/repo:ro`,'-v',`${directory}:/evidence`,scanner,scope==='history'?'git':'dir','/repo','--config=/repo/.gitleaks.toml','--redact=100','--no-banner','--report-format=json','--report-path=/evidence/'+file,...(scope==='history'?['--log-opts=--all']:[])]
+        const owner = process.getuid ? ['--user', process.getuid()+':'+process.getgid()] : []
+        const args=['run','--rm',...owner,'-e','GIT_CONFIG_COUNT=1','-e','GIT_CONFIG_KEY_0=safe.directory','-e','GIT_CONFIG_VALUE_0=/history','-v',`${staging}:/repo:ro`,...(scope==='history'?['-v',`${gitDirectory}:/history:ro`]:[]),'-v',`${directory}:/evidence`,scanner,scope==='history'?'git':'dir',scope==='history'?'/history':'/repo','--config=/repo/.gitleaks.toml','--redact=100','--no-banner','--report-format=json','--report-path=/evidence/'+file,...(scope==='history'?['--log-opts=--all']:[])]
         const result=run('docker',args); commands.push({scope,exitCode:result.exitCode})
         try {
           const raw=JSON.parse(readFileSync(dest,'utf8'))
@@ -113,5 +119,5 @@ for (const name of steps) {
 }
 report.finishedAt=new Date().toISOString(); report.passed=complete(report,steps)
 save(report.mode==='FULL'?'security.json':'security-targeted.json',report)
-console.log(`${report.mode}: ${report.passed?'PASS':'FAIL'}; reports/security/${report.mode==='FULL'?'security':'security-targeted'}.json`)
+console.log(`${report.mode}: ${report.passed?'PASS':'FAIL'}; ${output}/${report.mode==='FULL'?'security':'security-targeted'}.json`)
 process.exitCode=report.passed?0:1
