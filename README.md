@@ -2,20 +2,20 @@
 
 面向按年级组织考试的教师和学生。教师在管理端维护题库、组卷并向年级发布任务，学生在浏览器里保存草稿、继续作答、交卷并回看成绩。两个 Web 端共用 Java API，答卷、成绩和错题记录保存在 PostgreSQL 中。
 
-[实验报告与演示视频](https://github.com/zoominguniverse/Online-Exam-Platform/blob/codex/day3-acceptance/report.md) · [功能一览](#功能一览) · [开发与运维文档](#开发与运维文档)
+[实验报告与演示视频](report.md) · [功能一览](#功能一览) · [开发与运维文档](#开发与运维文档)
 
 ## 快速开始
 
 本机需要 **Node.js 22.22.2**、Git、tar 和已启动的 Docker（含 Compose v2）。首次构建需要联网下载镜像和依赖。
 
-首次使用时，克隆包含一键部署脚本的交付分支，保留完整 Git 历史，以便脚本构建当前版本和回退版本。
+首次使用时，克隆仓库并进入项目目录。请保留完整 Git 历史，部署脚本会分别构建当前版本和回退版本。
 
 ```sh
-git clone --branch codex/day3-acceptance https://github.com/zoominguniverse/Online-Exam-Platform.git
+git clone https://github.com/zoominguniverse/Online-Exam-Platform.git
 cd Online-Exam-Platform
 ```
 
-已克隆该分支时，可直接在干净的仓库根目录运行部署命令。
+在干净的仓库根目录运行一键部署命令。
 
 ```sh
 node scripts/deploy.mjs
@@ -30,14 +30,14 @@ node scripts/deploy.mjs
 
 ## 测试与验收
 
-在同一交付分支根目录运行以下命令。第一条执行 Node 和 Java 回归，覆盖并发交卷、事务回滚和资源访问权限。第二条执行安全回归、npm 与 Maven 依赖检查及密钥扫描。
+在仓库根目录运行以下命令。第一条执行 Node 和 Java 回归，覆盖并发交卷、事务回滚和资源访问权限。第二条执行安全回归、npm 与 Maven 依赖检查及密钥扫描。
 
 ```sh
 node scripts/test.mjs
 node scripts/check-security.mjs
 ```
 
-浏览器回归、容量测试和备份恢复的环境准备、命令顺序及验收结果见[完整复跑清单](https://github.com/zoominguniverse/Online-Exam-Platform/blob/codex/day3-acceptance/reports/day3/handoff-checks.md)。
+浏览器回归、容量测试和备份恢复的环境准备、命令顺序及验收结果见[完整复跑清单](reports/day3/handoff-checks.md)。
 
 ## 功能一览
 
@@ -88,4 +88,4 @@ node scripts/check-security.mjs
 - [运行、回退与恢复手册](docs/changes/build-online-exam-platform/operations.md)说明如何检查服务状态、备份数据和恢复历史答卷。
 - [交付范围](docs/changes/build-online-exam-platform/web-backend-delivery.md)与[开发交接](docs/changes/build-online-exam-platform/handoff.md)记录 Web 双端和后端的实现边界，依赖及许可证见[构建依赖清单](docs/changes/build-online-exam-platform/dependencies.md)。
 - [收尾验收记录](docs/changes/build-online-exam-platform/completion-acceptance.md)汇总已完成的 53 项任务，可对照[阶段验收证据](docs/changes/build-online-exam-platform/evidence/2026-11-11-completion/README.md)和[早期规划](openspec/changes/planning-overview.md)查阅项目沿革。
-- [项目报告](https://github.com/zoominguniverse/Online-Exam-Platform/blob/codex/day3-acceptance/report.md)列有三位成员的分工、审核记录，以及课堂演示视频的下载地址。
+- [项目报告](report.md)列有三位成员的分工、审核记录，以及课堂演示视频的下载地址。
