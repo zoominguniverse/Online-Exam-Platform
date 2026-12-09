@@ -1,0 +1,127 @@
+{
+  "commit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "worktree": "M reports/security/negative-controls.json",
+  "sourceSha256": "bb59f4892cf3f343ae20eb286307f94c9d42fb4a2408481bc7006b8a68609c2f",
+  "mode": "FULL",
+  "node": "v22.22.2",
+  "startedAt": "2026-12-07T15:10:15.506Z",
+  "finishedAt": "2026-12-07T15:11:15.229Z",
+  "passed": false,
+  "checks": [
+    {
+      "name": "regression",
+      "passed": true,
+      "exitCode": 0,
+      "counts": [
+        [
+          6,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "name": "npm",
+      "passed": false,
+      "exitCode": 1,
+      "error": "Unexpected end of JSON input"
+    },
+    {
+      "name": "maven",
+      "passed": false,
+      "exitCode": 1,
+      "findings": [
+        {
+          "package": "org.springframework:spring-web",
+          "version": "6.2.19",
+          "severity": "MEDIUM",
+          "id": "GHSA-549f-4rpc-3rw9",
+          "applicability": "AFFECTED"
+        },
+        {
+          "package": "org.springframework:spring-webmvc",
+          "version": "6.2.19",
+          "severity": "CRITICAL",
+          "id": "GHSA-j9f9-w8pj-32f8",
+          "applicability": "AFFECTED"
+        },
+        {
+          "package": "org.springframework:spring-webmvc",
+          "version": "6.2.19",
+          "severity": "CRITICAL",
+          "id": "GHSA-pc63-qcmh-9cmg",
+          "applicability": "AFFECTED"
+        }
+      ]
+    },
+    {
+      "name": "secrets",
+      "passed": true,
+      "exitCode": 0,
+      "commands": [
+        {
+          "scope": "worktree",
+          "exitCode": 0
+        },
+        {
+          "scope": "history",
+          "exitCode": 0
+        }
+      ]
+    }
+  ],
+  "exitCode": 1,
+  "negativeControls": {
+    "startedAt": "2026-12-07T15:10:05.894Z",
+    "controls": [
+      {
+        "name": "assertion-scanner-advisory-negative-controls",
+        "passed": true,
+        "exitCode": 0
+      },
+      {
+        "name": "real-gitleaks-synthetic-token",
+        "passed": true,
+        "exitCode": 1,
+        "rules": [
+          "github-pat",
+          "generic-api-key"
+        ]
+      },
+      {
+        "name": "exact-placeholder-only-allowlist",
+        "passed": true,
+        "exitCode": 0
+      }
+    ],
+    "passed": true,
+    "finishedAt": "2026-12-07T15:10:15.362Z"
+  },
+  "suite": {
+    "node": [
+      "# tests 6",
+      "# pass 6",
+      "# fail 0",
+      "# skipped 0"
+    ],
+    "java": "[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0"
+  },
+  "webBuild": [
+    "✓ built in 5.21s",
+    "✓ built in 1.09s"
+  ],
+  "strictOpenSpec": "Change 'harden-release-security' is valid"
+}

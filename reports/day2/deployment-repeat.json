@@ -1,0 +1,63 @@
+{
+  "commit": "b6ebf7e8439f57b5543d98b80ace45a9eee3ba30",
+  "previousCommit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "project": "exam-delivery",
+  "port": 32776,
+  "startedAt": "2026-12-07T20:05:54.373Z",
+  "passed": true,
+  "steps": [
+    "configuration",
+    "previous images built",
+    "candidate images built",
+    "migration and initialization",
+    "edge readiness, version, grades, both Web clients and running image IDs"
+  ],
+  "initial": {
+    "containers": 5,
+    "volumes": 3
+  },
+  "images": {
+    "previous": {
+      "api": {
+        "tag": {
+          "repository": "exam-api",
+          "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+        },
+        "id": "sha256:6369e2c65ca89650c8549b0764d8f7895e0cf67ff94697a63f593f4e00586471",
+        "runningId": "sha256:d739ec078496ee9bbcc928727223d9acb5e9996be4340803aaa2fbbbd47f2863",
+        "platformManifest": "sha256:5400b71324b042826424114c0f3f978f10d48735a7409e6ce14cf5ec9aefecde"
+      },
+      "web": {
+        "tag": {
+          "repository": "exam-web",
+          "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+        },
+        "id": "sha256:f35d97bc6e1e7c3ad8d1d3f646a8748cc4f4962deb5385dfe43f82e39d6ac555"
+      }
+    },
+    "candidate": {
+      "api": {
+        "tag": {
+          "repository": "exam-api",
+          "revisionTag": "b6ebf7e8439f57b5543d98b80ace45a9eee3ba30"
+        },
+        "id": "sha256:06a1e942b618fc1d5276c518815a72eb8d5bde930e53de5e27fa538e2c34850f",
+        "runningId": "sha256:ddf2b211265f46b1473f4e8a6fb016c4022296ed5aa8d5a631cc03fc140caa69",
+        "platformManifest": "sha256:d85189542792d76eacd6d310ef6b2d0499b3fc5bfd990a44be2dc8bd6cbf2561"
+      },
+      "web": {
+        "tag": {
+          "repository": "exam-web",
+          "revisionTag": "b6ebf7e8439f57b5543d98b80ace45a9eee3ba30"
+        },
+        "id": "sha256:f295411b02121090b45a62ef8cfcdf7a141a0575774332616c99731189d69c6a",
+        "runningId": "sha256:b55b5db91e5960ec12fc7bf24462fd9b1ee0bb5d427f6e67210e5895ed97e2a9",
+        "platformManifest": "sha256:345923c5a7759a382da37dbedcc9f02d83f6d2ffae780c4d0cd079ff9befa9ed"
+      }
+    }
+  },
+  "origin": "http://127.0.0.1:32776",
+  "enabledAdmins": 1,
+  "gradeCount": 1,
+  "finishedAt": "2026-12-07T20:06:09.095Z"
+}

@@ -1,0 +1,105 @@
+{
+  "commit": "07926ae10a4be2775ec4c3ef7dc91c1c39ffbaa1",
+  "previousCommit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "project": "exam-release-test-fb0102b378",
+  "restored": "exam-restore-test-fb0102b378",
+  "startedAt": "2026-12-07T20:55:56.521Z",
+  "checks": [
+    {
+      "name": "previous-commit-image-built",
+      "commit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+    },
+    {
+      "name": "current-api-and-web-images-built",
+      "nginx": "nginx:1.30.6-alpine@sha256:583b7f2fce1cdb8da5ad5c39ebd3c33b98b87d493190e548bdee1fa8c619c311"
+    },
+    {
+      "name": "production-spa-and-health-routes"
+    },
+    {
+      "name": "blue-to-green-preserves-and-completes-existing-attempt",
+      "attemptId": "64a016f9-91bd-4ae4-86f1-e1613088aea6"
+    },
+    {
+      "name": "rollback-to-real-previous-api-and-web-keeps-historical-answers"
+    },
+    {
+      "name": "graceful-stop-commits-inflight-submission-once"
+    },
+    {
+      "name": "consistent-database-and-private-files-backup"
+    },
+    {
+      "name": "V14-bigint-value-survives-restore",
+      "minorUnits": 3000000000
+    },
+    {
+      "name": "isolated-restore-replays-newer-deletions-revokes-sessions-and-keeps-answers-images",
+      "project": "exam-restore-test-fb0102b378",
+      "sourceProject": "exam-release-test-fb0102b378",
+      "startedAt": "2026-12-07T20:56:48.487Z",
+      "restoredAt": "2026-12-07T20:56:53.727Z",
+      "restoreMillis": 5240,
+      "rpoSeconds": 13.374,
+      "deletionsReplayed": 1,
+      "oldSessionsRevoked": true,
+      "recoveryMillis": 13463,
+      "recoveryIncludesRuntimeLoginAndImage": true
+    },
+    {
+      "name": "database-outage-readiness-liveness-and-recovery"
+    },
+    {
+      "name": "100-session-10-minute-capacity-budget",
+      "startedAt": "2026-12-07T20:57:47.952Z",
+      "durationSeconds": 608.7462907,
+      "activeSessions": 100,
+      "hardware": {
+        "hostCpu": "AMD Ryzen 7 9700X 8-Core Processor             ",
+        "hostLogicalCpus": 16,
+        "hostMemoryBytes": 16228810752,
+        "apiQuota": "2 CPU / 4 GiB",
+        "databaseQuota": "2 CPU / 2 GiB"
+      },
+      "data": {
+        "users": 103,
+        "attempts": 202
+      },
+      "lists": {
+        "count": 6000,
+        "p95Millis": 5.26569999998901,
+        "maxMillis": 15.378199999999197
+      },
+      "saves": {
+        "count": 12000,
+        "p95Millis": 11.191500000000815,
+        "maxMillis": 41.641199999983655
+      },
+      "submits": {
+        "count": 100,
+        "p95Millis": 292.25030000007246,
+        "maxMillis": 296.6685999999754
+      },
+      "deadlines": {
+        "count": 100,
+        "p95Millis": 2062.843,
+        "maxMillis": 2074.064,
+        "controlledTestDeadlines": true,
+        "includesHttpFallback": false
+      },
+      "successRate": 1,
+      "errors": [],
+      "passed": true
+    }
+  ],
+  "images": {
+    "exam-release-test-fb0102b378-previous": "sha256:b311707e231ad8a2f6b652f7ea9bd99422fc405e11f0f5f4126ddcbb2ab2d298",
+    "exam-release-test-fb0102b378-previous-web": "sha256:d247cfb0feb13fde773ac8002157e206ee1980ca03e6662b5500c7619a1e7d43",
+    "exam-release-test-fb0102b378-current": "sha256:9630b319a9af6183294f7be19ec8f8ff26e6548a4b68ce2fc007f57fd44bd13a",
+    "exam-release-test-fb0102b378-web": "sha256:35f086c59faafa1fdf96ed0247c5dd24707c2a85850af0d6d5b7e4ac862b8258"
+  },
+  "lastStartupStatus": 200,
+  "lastStartupBody": "{\"status\":\"UP\"}",
+  "passed": true,
+  "finishedAt": "2026-12-07T21:08:00.679Z"
+}

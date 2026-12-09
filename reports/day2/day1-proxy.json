@@ -1,0 +1,42 @@
+{
+  "startedAt": "2026-12-07T15:22:24.437Z",
+  "image": {
+    "repository": "exam-api",
+    "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4"
+  },
+  "previous": "",
+  "node": "v22.22.2",
+  "cases": [
+    {
+      "name": "proxy",
+      "startedAt": "2026-12-07T15:22:25.632Z",
+      "observations": {
+        "edgeIp": "172.20.0.3",
+        "firstClientBlocked": 429,
+        "secondClientLogin": 200,
+        "crossClientAccountLimit": 429,
+        "forgedEdgeAndDirectHeadersBlocked": true,
+        "expiredWindowLogin": 200
+      },
+      "passed": true
+    }
+  ],
+  "imageId": "sha256:6e49c0942aa7c3210add825da055657414b7e3903dd9d5f0ca290be4a09c9467",
+  "sourceCommit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "command": [
+    "node",
+    "scripts/test-hardening.mjs",
+    {
+      "repository": "exam-api",
+      "revisionTag": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+      "flag": "--image"
+    },
+    "--case=proxy",
+    "--output=tmp/day2-proxy.json"
+  ],
+  "java": "openjdk version \"21.0.11\" 2026-04-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.11+10 (build 21.0.11+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.11+10 (build 21.0.11+10-LTS, mixed mode, sharing)",
+  "postgres": "postgres (PostgreSQL) 17.11 (Debian 17.11-1.pgdg13+2)",
+  "worktreeAtTestSha256": "96738e0978954ee5d4f05019dd74fa9bc05495cbe6771b8e8728cbe4f72a2389",
+  "finishedAt": "2026-12-07T15:23:01.179Z",
+  "passed": true
+}

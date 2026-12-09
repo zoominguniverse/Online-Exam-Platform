@@ -15,7 +15,10 @@ spring:
     multipart:
       max-file-size: 5MB
       max-request-size: 6MB
-  jackson:
+  http:
+    converters:
+      preferred-json-mapper: jackson2
+  jackson2:
     deserialization:
       fail-on-unknown-properties: true
       accept-float-as-int: false

@@ -9,9 +9,11 @@ import java.util.*;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
+@DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
 @SpringBootTest(webEnvironment=SpringBootTest.WebEnvironment.RANDOM_PORT,properties={
     "spring.flyway.enabled=true","spring.flyway.user=${DATABASE_USER}","spring.flyway.password=${DATABASE_PASSWORD}",
     "spring.datasource.username=exam_app","spring.datasource.password=${EXAM_TEST_APP_PASSWORD}"})

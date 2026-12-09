@@ -1,0 +1,155 @@
+{
+  "commit": "07926ae10a4be2775ec4c3ef7dc91c1c39ffbaa1",
+  "rollbackCommit": "e2d0c5ef7a5d1e04be726dddc781f3442c268cc4",
+  "toolchain": {
+    "node": "22.22.2",
+    "java": 21,
+    "postgresql": "17.11"
+  },
+  "nodeAndJava": {
+    "command": "node scripts/test.mjs",
+    "node": [
+      "# tests 7",
+      "# pass 7",
+      "# fail 0",
+      "# skipped 0"
+    ],
+    "java": [
+      "[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 38.96 s -- in com.onlineexam.platform.IdentityIntegrationTest",
+      "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.009 s -- in com.onlineexam.platform.VersionIntegrationTest",
+      "[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.658 s -- in com.onlineexam.platform.RuntimeAccessIntegrationTest",
+      "[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0"
+    ],
+    "exitCode": 0
+  },
+  "browser": {
+    "command": "node scripts/test-browser.mjs",
+    "harness": {
+      "passed": true,
+      "browserTests": 10,
+      "requiredScenarios": 10,
+      "routes": {
+        "admin": 28,
+        "student": 17,
+        "widths": [
+          375,
+          768,
+          1440
+        ]
+      },
+      "errorRecoveries": 35,
+      "emptyViews": 16,
+      "controlledWriteFailures": 14
+    },
+    "statistics": {
+      "startTime": "2026-12-07T20:54:06.526Z",
+      "duration": 87874.001,
+      "expected": 10,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "cases": [
+      {
+        "source": "00-acceptance.spec.ts",
+        "name": "Remaining Web acceptance uses real windows, independent sessions, empty views and canonical routes",
+        "passed": true,
+        "durationMillis": [
+          11162
+        ]
+      },
+      {
+        "source": "attempt-saving.spec.ts",
+        "name": "ET02-N five types persist and restore after refresh",
+        "passed": true,
+        "durationMillis": [
+          2876
+        ]
+      },
+      {
+        "source": "attempt-saving.spec.ts",
+        "name": "ET02-F offline draft retries before deadline and logout clears owner cache",
+        "passed": true,
+        "durationMillis": [
+          3650
+        ]
+      },
+      {
+        "source": "attempt-saving.spec.ts",
+        "name": "ET02-B independent browser sessions preserve losing draft and server winner",
+        "passed": true,
+        "durationMillis": [
+          3313
+        ]
+      },
+      {
+        "source": "attempt-saving.spec.ts",
+        "name": "edit during save and response loss reconciles without losing later changes",
+        "passed": true,
+        "durationMillis": [
+          1770
+        ]
+      },
+      {
+        "source": "attempt-saving.spec.ts",
+        "name": "switching account in another tab hides old answers while a save response is delayed",
+        "passed": true,
+        "durationMillis": [
+          1966
+        ]
+      },
+      {
+        "source": "attempt-saving.spec.ts",
+        "name": "ET03-F real API restart freezes only confirmed answers before offline retry",
+        "passed": true,
+        "durationMillis": [
+          16715
+        ]
+      },
+      {
+        "source": "platform-workflow.spec.ts",
+        "name": "Both Web entries show the real API version and recover from network failure",
+        "passed": true,
+        "durationMillis": [
+          659
+        ]
+      },
+      {
+        "source": "platform-workflow.spec.ts",
+        "name": "Web administrator authors five types; student submits, grades, reviews, messages and profiles",
+        "passed": true,
+        "durationMillis": [
+          42464
+        ]
+      },
+      {
+        "source": "platform-workflow.spec.ts",
+        "name": "Web empty and recoverable error states and role routes are real",
+        "passed": true,
+        "durationMillis": [
+          1035
+        ]
+      }
+    ],
+    "exitCode": 0
+  },
+  "webBuild": {
+    "command": "npm --prefix web run build",
+    "built": [
+      "admin",
+      "student"
+    ],
+    "exitCode": 0
+  },
+  "contracts": {
+    "command": "node scripts/check-contracts.cjs",
+    "operations": 73,
+    "requirements": 30,
+    "scenarios": 71,
+    "exitCode": 0
+  },
+  "specs": {
+    "command": "openspec validate build-online-exam-platform --strict",
+    "exitCode": 0
+  }
+}
