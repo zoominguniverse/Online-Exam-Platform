@@ -1,29 +1,48 @@
-# Online-Exam-Platform
-在线考试平台
+# 在线考试平台 · Online Exam Platform
 
-Java API、管理端和学生 Web按[新规约任务](openspec/changes/build-online-exam-platform/tasks.md)推进。[开发启动说明](deploy/README.md)包含 Docker、两个 Web 入口和测试命令。[构建依赖清单](docs/changes/build-online-exam-platform/dependencies.md)记录固定版本、许可证和安全公告。
+面向按年级组织考试的教师和学生。教师在管理端维护题库、组卷并向年级发布任务，学生在浏览器里保存草稿、继续作答、交卷并回看成绩。两个 Web 端共用 Java API，答卷、成绩和错题记录保存在 PostgreSQL 中。
 
-接续开发先读[当前 change 交接](docs/changes/build-online-exam-platform/handoff.md)，其中区分已实现、待验收和外部条件。
+[实验报告与演示视频](https://github.com/zoominguniverse/Online-Exam-Platform/blob/codex/day3-acceptance/report.md) · [功能一览](#功能一览) · [开发与运维文档](#开发与运维文档)
 
-当前 [Web与共用后端交付范围](docs/changes/build-online-exam-platform/web-backend-delivery.md)、[成功验收证据](docs/changes/build-online-exam-platform/evidence/2026-11-11-completion/README.md)及[生产运行/回退/恢复手册](docs/changes/build-online-exam-platform/operations.md)已整理；当前交付仅含 Web 与后端，任务已完成53/53，[收尾实现和验收记录](docs/changes/build-online-exam-platform/completion-acceptance.md)及完整平台门禁结果已整理。
+## 快速开始
 
-`build-online-exam-platform` 是当前实施规约。[旧五项规划](openspec/changes/planning-overview.md)保留作历史参考。下文的考试演示及其测试继续独立保留，演示的浏览器本地成绩不作为平台成绩导入。功能表为项目目标，实施进度以任务清单为准。
+本机需要 **Node.js 22.22.2**、Git、tar 和已启动的 Docker（含 Compose v2）。首次构建需要联网下载镜像和依赖。
 
-## 运行考试演示
-
-已提供一个免依赖的中文考试页面，支持 5 道单选题、1/5/10 分钟倒计时、答题标记、刷新恢复、到时自动交卷、成绩及答案解析。
-
-安装 Node.js 18 或更高版本后，在项目目录执行：
+首次使用时，克隆包含一键部署脚本的交付分支，保留完整 Git 历史，以便脚本构建当前版本和回退版本。
 
 ```sh
-npm start
+git clone --branch codex/day3-acceptance https://github.com/zoominguniverse/Online-Exam-Platform.git
+cd Online-Exam-Platform
 ```
 
-浏览器打开 http://localhost:3000，选择练习时长后点击「开始考试」。也可直接双击 `index.html` 打开，建议使用上述本地服务以获得稳定的进度保存行为。
+已克隆该分支时，可直接在干净的仓库根目录运行部署命令。
 
-运行逻辑测试：`npm test`。题目在 `exam-core.js` 中维护。当前为浏览器本地演示，成绩和答案均在前端处理。
+```sh
+node scripts/deploy.mjs
+```
 
-## 项目介绍
+脚本生成本机配置、构建镜像、迁移数据库并初始化管理员和年级，随后检查数据库、API 和两个 Web 入口。终端显示 `Ready at` 表示两个入口已就绪。
+
+- **学生端**使用终端打印的 `/student/` 地址，可注册并选择年级。
+- **管理端**使用同一地址和端口下的 `/admin/`。默认账号为 `admin`，首次生成的密码保存在本机 `deploy/.env.delivery-exam-delivery` 的 `EXAM_BOOTSTRAP_ADMIN_PASSWORD` 字段。
+
+默认端口由 Docker 分配。需要固定端口时，可运行 `node scripts/deploy.mjs --port 8080`。
+
+## 测试与验收
+
+在同一交付分支根目录运行以下命令。第一条执行 Node 和 Java 回归，覆盖并发交卷、事务回滚和资源访问权限。第二条执行安全回归、npm 与 Maven 依赖检查及密钥扫描。
+
+```sh
+node scripts/test.mjs
+node scripts/check-security.mjs
+```
+
+浏览器回归、容量测试和备份恢复的环境准备、命令顺序及验收结果见[完整复跑清单](https://github.com/zoominguniverse/Online-Exam-Platform/blob/codex/day3-acceptance/reports/day3/handoff-checks.md)。
+
+## 功能一览
+
+下表列出学生端与管理端的功能。各项实现与验收进度见[项目任务清单](openspec/changes/build-online-exam-platform/tasks.md)。
+
 ### 学生系统功能
 
 | 模块     | 介绍                                                     |
@@ -62,3 +81,11 @@ npm start
 | 个人资料   | 显示管理员用户名、真实姓名                                   |
 | 时间线     | 显示管理员创建时间                                           |
 | 修改资料   | 修改姓名、手机号                                             |
+
+## 开发与运维文档
+
+- [开发环境](deploy/README.md)涵盖本地 API、前端开发服务和演示数据的准备步骤。
+- [运行、回退与恢复手册](docs/changes/build-online-exam-platform/operations.md)说明如何检查服务状态、备份数据和恢复历史答卷。
+- [交付范围](docs/changes/build-online-exam-platform/web-backend-delivery.md)与[开发交接](docs/changes/build-online-exam-platform/handoff.md)记录 Web 双端和后端的实现边界，依赖及许可证见[构建依赖清单](docs/changes/build-online-exam-platform/dependencies.md)。
+- [收尾验收记录](docs/changes/build-online-exam-platform/completion-acceptance.md)汇总已完成的 53 项任务，可对照[阶段验收证据](docs/changes/build-online-exam-platform/evidence/2026-11-11-completion/README.md)和[早期规划](openspec/changes/planning-overview.md)查阅项目沿革。
+- [项目报告](https://github.com/zoominguniverse/Online-Exam-Platform/blob/codex/day3-acceptance/report.md)列有三位成员的分工、审核记录，以及课堂演示视频的下载地址。
